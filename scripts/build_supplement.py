@@ -622,7 +622,7 @@ Repository and raw datasets: \url{{https://github.com/koppikarp/c5mtase-plus1-ov
   \item \textbf{{Supplementary Figure S1:}} Full uncollapsed IQ-TREE 2 maximum-likelihood phylogenies of Frame-0 C5-MTases (Tree 1, $n=97$ taxa, \texttt{{Q.pfam+R6}}) and the CSLSDILE/KYFLS domain (Tree 2, $n=67$ taxa, \texttt{{VT+G4}}).
   \item \textbf{{Supplementary Table S1:}} Complete census of all 45 verified GTDB R232 loci across 13 prokaryotic phyla.
   \item \textbf{{Supplementary Table S2:}} Complete census of all 39 INPHARED bacteriophage C5-MTase +1 loci, Motif IV denominators, and dereplicated prevalence.
-  \item \textbf{{Supplementary Table S3:}} UniRef100/UniProtKB database erasure audit ($n=33$) and DNA-level reading-frame audit of UniProt TPCQ entries ($n=6$).
+  \item \textbf{{Supplementary Table S3:}} UniRef100/UniProtKB database erasure audit ($n=33$; S3a) and DNA-level reading-frame audit of five UniProt TPCQ entries plus one Arch 2 $\beta$ reference ($n=6$; S3b).
   \item \textbf{{Supplementary Table S4:}} Complete summary of 4D conservation, IQ-TREE 2 clade support, AU topology tests (S4b), and five-frame stop-codon purging (S4c).
   \item \textbf{{Supplementary Table S5:}} Per-model AlphaFold 3 benchmark across all 30 diffusion models (S5a) and structural superposition / active-site / DNA proximity audit (S5b).
   \item \textbf{{Supplementary Note S1:}} Extended technical audits, viral coordinates, locked third-base coordinates, phylogenetic taxon composition, and rigid-core superposition windows.
