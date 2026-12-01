@@ -14,18 +14,19 @@
 \usepackage[hidelinks]{hyperref}
 \urlstyle{same}
 
-\setmainfont{Arial}[
+\setmainfont{Helvetica}[
   Scale=0.92,
-  BoldFont={Arial Bold},
-  ItalicFont={Arial Italic},
-  BoldItalicFont={Arial Bold Italic}
+  BoldFont={Helvetica Bold},
+  ItalicFont={Helvetica Oblique},
+  BoldItalicFont={Helvetica Bold Oblique}
 ]
-\setsansfont{Arial}[Scale=0.92]
-\setmonofont{Arial}[Scale=0.92]
+\setsansfont{Helvetica}[Scale=0.92]
+\setmonofont{Menlo}[Scale=0.80]
 
 \linespread{1.08}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{3em}
 \definecolor{RuleGray}{HTML}{BDBDBD}
 \color{black}
 
@@ -61,10 +62,11 @@ Repository and raw datasets: \url{https://github.com/koppikarp/c5mtase-plus1-ove
 \begin{itemize}
   \item \textbf{Supplementary Figure S1:} Full uncollapsed IQ-TREE 2 maximum-likelihood phylogenies of Frame-0 C5-MTases (Tree 1, $n=97$ taxa, \texttt{Q.pfam+R6}) and the CSLSDILE/KYFLS domain (Tree 2, $n=67$ taxa, \texttt{VT+G4}).
   \item \textbf{Supplementary Table S1:} Complete census of all 45 verified GTDB R232 loci across 13 prokaryotic phyla.
-  \item \textbf{Supplementary Table S2:} Complete census of all 39 INPHARED bacteriophage C5-MTase +1 loci and dereplicated prevalence.
+  \item \textbf{Supplementary Table S2:} Complete census of all 39 INPHARED bacteriophage C5-MTase +1 loci, Motif IV denominators, and dereplicated prevalence.
   \item \textbf{Supplementary Table S3:} UniRef100/UniProtKB database erasure audit ($n=33$) and DNA-level reading-frame audit of UniProt TPCQ entries ($n=6$).
-  \item \textbf{Supplementary Table S4:} Complete summary of evolutionary selection, stop-purging, IQ-TREE 2 phylogenetic support, AU topology tests, Mantel congruence, and sensitivity checks.
-  \item \textbf{Supplementary Table S5:} Per-model AlphaFold 3 benchmark across all 30 diffusion models (6 complexes $\times$ 5 models).
+  \item \textbf{Supplementary Table S4:} Complete summary of 4D conservation, IQ-TREE 2 clade support, AU topology tests (S4b), and five-frame stop-codon purging (S4c).
+  \item \textbf{Supplementary Table S5:} Per-model AlphaFold 3 benchmark across all 30 diffusion models (S5a) and structural superposition / active-site / DNA proximity audit (S5b).
+  \item \textbf{Supplementary Note S1:} Extended technical audits, viral coordinates, locked third-base coordinates, phylogenetic taxon composition, and rigid-core superposition windows.
 \end{itemize}
 
 \newpage
@@ -141,7 +143,7 @@ GCA\_035934735.1 & Bacteria & Bacillota & Tissierellales & SPCQ & Split TRD/IX/X
 
 \newpage
 \section*{Supplementary Table S2: Complete Census of All 39 INPHARED Bacteriophage +1 Loci}
-\noindent{\footnotesize Dereplicated phage prevalence across all 230 C5-MTases: $<95\%$ identity: 18/121 clusters (14.9\%); $<90\%$ identity: 15/109 clusters (13.8\%, TPCQ 5/6 [83.3\%], FPCQ 10/47 [21.3\%]); $<80\%$ identity: 11/92 clusters (12.0\%, TPCQ 5/6 [83.3\%]).\par}
+\noindent{\footnotesize Motif IV denominator breakdown across all 230 INPHARED phage C5-MTases: FPCQ 32/117 (27.4\%), TPCQ 7/8 (87.5\%), SPCQ 0/16, and 89 other Motif IV variants (0/89: 29 YPCQ, 15 IPCQ, 10 VPCS, 10 FPCT, 2 SPCT, and 23 minor variants). Dereplicated phage prevalence (0 mixed clusters at all thresholds): $<95\%$ identity: 18/121 clusters (14.9\%); $<90\%$ identity: 15/109 clusters (13.8\%, TPCQ 5/6 [83.3\%], FPCQ 10/47 [21.3\%], SPCQ 0/10); $<80\%$ identity: 11/92 clusters (12.0\%, TPCQ 5/6 [83.3\%]).\par}
 \vspace{4pt}
 {\scriptsize\setlength{\tabcolsep}{4.2pt}\renewcommand{\arraystretch}{1.10}
 \begin{longtable}{@{}lllllllll@{}}
@@ -199,7 +201,7 @@ OK499971 & TPCQ & Arch 1 (intact) & 637 & 145 & Yes & No & 52.7 & 58.1 \\
 
 \newpage
 \section*{Supplementary Table S3: Database Erasure Audit and DNA-Level Verification}
-\noindent{\footnotesize\textbf{Table S3a.} All 33 audited non-UniParc UniProtKB matches among top MMseqs2 UniRef100 hits (query: \spname{Aneurinibacillales} +1 polypeptide, GCA\_002355375.1): 29/33 (87.9\%) marked deleted/obsolete; 4/33 active, all with 0 Pfam and 0 InterPro hits.\par}
+\noindent{\footnotesize\textbf{Table S3a.} All 33 audited non-UniParc UniProtKB matches among top MMseqs2 UniRef100 hits (query: \spname{Aneurinibacillales} +1 polypeptide, GCA\_002355375.1; selection criteria: all UniProtKB hits with $\ge 49\%$ query coverage plus top $E < 2.5 \times 10^{-10}$ matches): 29/33 (87.9\%) marked deleted/obsolete; 4/33 active, all with 0 Pfam and 0 InterPro hits.\par}
 \vspace{3pt}
 {\scriptsize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.08}
 \begin{longtable}{@{}rlllrrll@{}}
@@ -273,8 +275,8 @@ A0A1I2CIH5 & A0A1I2CIH5\_9BACL & Paenibacillus algorifonticola (Arch 2 +1 beta s
 \section*{Supplementary Table S4: Evolutionary Selection, Phylogenetic Support, and AU Topology Tests}
 \noindent{\footnotesize\textbf{Table S4a.} Summary of 4D synonymous conservation, 5-frame stop purging, IQ-TREE 2 clade support (1,000 SH-aLRT / 1,000 UFBoot2 with \texttt{-bnni}), Mantel congruence, and drop-long-branch sensitivity checks.\par}
 \vspace{3pt}
-{\scriptsize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.12}
-\begin{longtable}{@{}p{0.31\textwidth}p{0.25\textwidth}p{0.24\textwidth}p{0.15\textwidth}@{}}
+{\scriptsize\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.10}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
 \toprule
 \textbf{Analysis / Cohort} & \textbf{Statistical Test / Model} & \textbf{Observed Effect} & \textbf{$P$-value / Check} \\
 \midrule
@@ -287,20 +289,23 @@ A0A1I2CIH5 & A0A1I2CIH5\_9BACL & Paenibacillus algorifonticola (Arch 2 +1 beta s
 \endfoot
 4D non-stop-risk excess (Arch 1 FPCQ, $n=13$ loci / 51 pairs) & Inside vs.\ outside (paired 1-sided Wilcoxon) & Med. $+0.258$ vs.\ $+0.015$ (13/13) & $1.22 \times 10^{-4}$ \\
 4D non-stop-risk excess (Arch 1 TPCQ/SPCQ, $n=7$ loci / 12 pairs) & Inside vs.\ outside (paired 1-sided Wilcoxon) & Med. $+0.225$ vs.\ $+0.035$ (6/7) & 0.0156 \\
-4D inside excess: FPCQ vs.\ +1-less controls ($n=13$ vs.\ 26) & Between-group 1-sided Mann--Whitney $U$ & Med. $+0.258$ vs.\ $+0.030$ & $2.58 \times 10^{-7}$ \\
+4D inside excess: FPCQ vs.\ +1-less controls ($n=13$ vs.\ 26) & Between-group MWU (1-sided / 2-sided) & Med. $+0.258$ vs.\ $+0.030$ & $2.58 \times 10^{-7}$ / $5.16 \times 10^{-7}$ \\
 4D inside$-$outside $\Delta$: FPCQ vs.\ controls ($n=13$ vs.\ 26) & Between-group 1-sided Mann--Whitney $U$ & Delta enrichment & $6.45 \times 10^{-7}$ \\
-4D inside excess: TPCQ/SPCQ vs.\ controls ($n=7$ vs.\ 26) & Between-group 1-sided Mann--Whitney $U$ & Med. $+0.225$ vs.\ $+0.030$ & $8.19 \times 10^{-4}$ \\
+4D inside excess: TPCQ/SPCQ vs.\ controls ($n=7$ vs.\ 26) & Between-group MWU (1-sided / 2-sided) & Med. $+0.225$ vs.\ $+0.030$ & $8.19 \times 10^{-4}$ / 0.0016 \\
+4D inside$-$outside $\Delta$: TPCQ/SPCQ vs.\ controls ($n=7$ vs.\ 26) & Between-group 1-sided Mann--Whitney $U$ & Delta enrichment & 0.0033 \\
 4D disjoint non-overlapping pairs (200 random matchings) & Zero genome reuse (paired 1-sided Wilcoxon) & Med. frac in$>$out 83.3\% & 0.0312 \\
 4D greedy disjoint FPCQ vs.\ disjoint controls (6 vs.\ 10 pairs) & Zero genome reuse (1-sided MWU) & Med. $+0.195$ inside & $2.50 \times 10^{-4}$ \\
-5-frame stop purge: Frame +1 vs.\ flanking null ($n=30$ genomes) & Exact 1-sided paired Wilcoxon (1,000 null reps) & Obs. med. 0.0 vs.\ null 4.7 (30/30) & $9.31 \times 10^{-10}$ \\
+5-frame stop purge: Frame +1 vs.\ flanking null ($n=30$ genomes) & Exact paired Wilcoxon (1-sided / 2-sided) & Obs. med. 0.0 vs.\ null 4.7 (30/30) & $9.31 \times 10^{-10}$ / $1.86 \times 10^{-9}$ \\
 5-frame stop purge: low all-codon $\text{GC3} \le 0.45$ ($n=14$) & Exact 1-sided paired Wilcoxon vs.\ flanking null & Obs. med. 0.0 vs.\ null 6.8 (14/14) & $6.10 \times 10^{-5}$ \\
-5-frame stop purge: Frame +1 vs.\ all 4 other frames ($n=30$) & Within-gene max 1-sided paired Wilcoxon & Max $P$ across $+2, -0, -1, -2$ & $1.03 \times 10^{-4}$ \\
+5-frame stop purge: Frame +1 vs.\ all 4 other frames ($n=30$) & Within-gene max paired Wilcoxon (1s / 2s) & Max $P$ across $+2, -0, -1, -2$ & $1.03 \times 10^{-4}$ / $2.05 \times 10^{-4}$ \\
 Frame $-0$ shadowing: \texttt{TTA}/\texttt{CTA} vs.\ \texttt{TCA} ($n=30$) & Exact paired Wilcoxon vs.\ flanking null & TTA/CTA 1.20 vs.\ 3.24; TCA 1.20 vs.\ 1.19 & $9.12 \times 10^{-6}$ / 0.9732 \\
-+1 AA preservation at Frame-0-divergent sites ($n=13$ vs.\ 26) & Gene-level 1-sided MWU (disjoint 6 vs.\ 10) & 18.4\% vs.\ 10.7\% (18.7\% vs.\ 10.4\%) & $2.40 \times 10^{-6}$ (0.0037) \\
++1 AA preservation at Frame-0-divergent sites ($n=13$ vs.\ 26) & Gene-level MWU (1s / 2s; disjoint 6 vs.\ 10) & 18.4\% vs.\ 10.7\% (18.7\% vs.\ 10.4\%) & $2.40 \times 10^{-6}$ / $4.81 \times 10^{-6}$ (0.0037) \\
 Phylogeny Tree 1: Arch 3 monophyly ($n=7$ taxa, 4 phyla) & IQ-TREE 2 Q.pfam+R6 (SH-aLRT / UFBoot2) & SH 93.5\%, UFBoot 98\% & Drop-LB: 98.7\% / 100\% \\
 Phylogeny Tree 1: TPCQ + Arch 3 superclade ($n=29$ taxa) & IQ-TREE 2 Q.pfam+R6 (SH-aLRT / UFBoot2) & SH 99.5\%, UFBoot 100\% & Drop-LB: 99.1\% / 100\% \\
-Phylogeny Tree 1: Arch 2 monophyly / parent clade ($n=3$ / 5) & IQ-TREE 2 Q.pfam+R6 (SH-aLRT / UFBoot2) & SH 59.9\% / 88.3\%, UF 65\% / 69\% & Drop-LB: 63.8\% / 67\% \\
+Phylogeny Tree 1: Arch 2 monophyly / inner 5 / outer 7 & IQ-TREE 2 Q.pfam+R6 (SH-aLRT / UFBoot2) & 59.9/65\%, 88.3/69\%, 92.2/85\% & Drop-LB: 63.8/67\%, 88.0/77\% \\
 Phylogeny Tree 1: Bacillota Split-TRD/IX/X in SPCQ ($n=6$) & IQ-TREE 2 Q.pfam+R6 (SH-aLRT / UFBoot2) & SH 78.7\%, UFBoot 75\% & Drop-LB: 77.2\% / 76\% \\
+Phylogeny Tree 1: DPANN in Patescibacteriota / Bact. FPCQ & IQ-TREE 2 Q.pfam+R6 (SH-aLRT / UFBoot2) & 80.7/72\% ($n=3$); 89.0/66\% ($n=25$) & HGT into Archaea \\
+Phylogeny Tree 1: +1-less control clusters & IQ-TREE 2 Q.pfam+R6 (SH-aLRT / UFBoot2) & HhaI/Dcm/EcoRII/MTM1: 99.7/95\% & MthTI/HaeIII: 96/98\%, SssI: 71/63\% \\
 Patristic congruence Tree 1 vs.\ Tree 2 (all 66 shared taxa) & Pearson $r$ / Spearman $\rho$ (5,000 Mantel perms) & $r = 0.592$, $\rho = 0.638$ & $2.00 \times 10^{-4}$ \\
 Patristic congruence excl.\ long-branch outlier (65 taxa) & Pearson $r$ / Spearman $\rho$ (5,000 Mantel perms) & $r = 0.700$, $\rho = 0.696$ & $2.00 \times 10^{-4}$ \\
 Patristic congruence Arch 3 only (zero DNA overlap, $n=7$) & Pearson $r$ / Spearman $\rho$ (5,000 Mantel perms) & $r = 0.722$, $\rho = 0.657$ & $4.00 \times 10^{-4}$ \\
@@ -328,8 +333,27 @@ All +1/CSLSDILE taxa monophyletic & -22891.26 & 71.32 & 0.0082 & 0.0107 & 0.0277
 }
 
 \newpage
-\section*{Supplementary Table S5: Per-Model AlphaFold 3 Benchmark Across All 30 Diffusion Models}
-\noindent{\footnotesize All six two-chain complexes (five diffusion models each, seed 42; 0/30 steric clashes) evaluated programmatically against \textit{cis} \texttt{AF-A0A6N9NLZ4-F1} (Motif IX R290--Y411 = 4.02\,\AA) and rigid-core superposed M.HhaI--DNA (PDB 1MHT; 0.84\,\AA\ core RMSD).\par}
+\noindent{\footnotesize\textbf{Table S4c.} Complete five-frame stop-codon audit across all 30 unique canonical-PCQ intact Arch 1 genomes in GTDB R232 ($[-25..+110\text{ aa}]$, no GC or stop-count filter; median all-codon whole-gene GC3 = 0.452; zero internal Frame-0 \texttt{TGA} codons). Null expectation uses 1,000 within-gene flanking-codon synonymous replicates outside $[-35..+125\text{ aa}]$. Frame $-0$ decomposition: $+1$-shadowing \texttt{TTA}/\texttt{CTA} mean 1.20 vs.\ 3.24 expected (1-sided $P = 9.12 \times 10^{-6}$); non-shadowing \texttt{TCA} mean 1.20 vs.\ 1.19 expected (2-sided $P = 0.973$).\par}
+\vspace{3pt}
+{\scriptsize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.10}
+\begin{longtable}{@{}lccccl@{}}
+\toprule
+\textbf{Reading Frame} & \textbf{Obs. Med. (Mean)} & \textbf{Null Med. (Mean)} & \textbf{Depleted} & \textbf{vs.\ Null $P$ (1s / 2s)} & \textbf{Within-Gene +1 $<$ Frame (1s / 2s)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Frame $+1$ & 0.0 (0.70) & 4.7 (5.46) & 30/30 & $9.31 \times 10^{-10}$ / $1.86 \times 10^{-9}$ & Reference \\
+Frame $+2$ & 8.0 (8.10) & 8.2 (8.38) & 16/30 & 0.3425 / 0.6850 & $1.30 \times 10^{-8}$ / $2.61 \times 10^{-8}$ \\
+Frame $-0$ & 2.0 (2.40) & 3.8 (4.43) & 22/30 & $2.30 \times 10^{-4}$ / $4.60 \times 10^{-4}$ & $1.03 \times 10^{-4}$ / $2.05 \times 10^{-4}$ \\
+Frame $-1$ & 3.0 (2.87) & 2.9 (2.97) & 18/30 & 0.2386 / 0.4771 & $7.54 \times 10^{-6}$ / $1.51 \times 10^{-5}$ \\
+Frame $-2$ & 9.0 (7.87) & 6.5 (5.78) & 6/30 & 1.0000 / $9.90 \times 10^{-5}$ & $5.22 \times 10^{-8}$ / $1.04 \times 10^{-7}$ \\
+\end{longtable}
+}
+
+\newpage
+\section*{Supplementary Table S5: AlphaFold 3 Benchmark and Structural Superposition Audit}
+\noindent{\footnotesize\textbf{Table S5a.} Per-model metrics across all six two-chain complexes (five diffusion models each, seed 42; 0/30 steric clashes) evaluated programmatically against \textit{cis} \texttt{AF-A0A6N9NLZ4-F1} (Motif IX R290--Y411 = 4.02\,\AA) and rigid-core superposed M.HhaI--DNA (PDB 1MHT; 0.84\,\AA\ core RMSD).\par}
 \vspace{3pt}
 {\scriptsize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.08}
 \begin{longtable}{@{}lrrrrrrrrrr@{}}
@@ -375,5 +399,41 @@ M.HhaI + A. soli +1 (neg. ctrl) & 3 & 0.11 & 0.66 & 0.38 & 20.30 & 24.60 & 20.19
 M.HhaI + A. soli +1 (neg. ctrl) & 4 & 0.11 & 0.66 & 0.37 & 19.33 & 39.28 & 29.32 & 42.42 & 276 & 0 \\
 \end{longtable}
 }
+
+\vspace{8pt}
+\noindent{\footnotesize\textbf{Table S5b.} Homologous Motif IX R1--aromatic residue pairs, rigid-core alignment RMSD, internal CSLSDILE/KYFLS fold RMSD, and 5-model mean closest distances (\AA) to the Motif IV catalytic cysteine (equivalent to Cys81 in 1MHT), SAH cofactor, and superimposed apo-docked 1MHT DNA. In \textit{cis} \texttt{AF-A0A6N9NLZ4-F1}, the C-terminal core (residues 389--442) makes 85 C$\alpha$ ($<8$\,\AA) and 655 heavy-atom ($<4.5$\,\AA) contacts with the MTase domain (residues 1--365), while the full C-terminal extension (residues 366--485) makes 186 C$\alpha$ and 1151 heavy-atom contacts (minimum inter-domain PAE 1.0\,\AA).\par}
+\vspace{3pt}
+{\scriptsize\setlength{\tabcolsep}{3.4pt}\renewcommand{\arraystretch}{1.10}
+\begin{longtable}{@{}llrrrrr@{}}
+\toprule
+\textbf{Complex} & \textbf{R1--Aromatic Pair} & \textbf{Chain A RMSD} & \textbf{Fold RMSD} & \textbf{to Cat. Cys (\AA)} & \textbf{to SAH (\AA)} & \textbf{to DNA C$\alpha$ / Heavy (\AA)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+AF-A0A6N9NLZ4-F1 (A3 \textit{cis} ref) & R290--Y411 (\textit{cis}) & 0.00 & 0.00 & 25.46 (Cys79) & 19.02 & 4.12 / 3.50 \\
+Phage P1 dmt + 64aa (A1) & A:R385--B:F30 (\textit{trans}) & 1.51 & 1.30 & 22.27 (Cys78) & 18.87 & 3.15 / 1.53 \\
+Phage P1 dmt + 157aa (A1) & A:R385--B:F123 (\textit{trans}) & 1.30 & 1.26 & 23.51 (Cys78) & 18.91 & 3.56 / 1.20 \\
+A. soli (Arch 1, Bact.) & A:R339--B:F137 (\textit{trans}) & 0.62 & 2.38 & 28.00 (Cys75) & 19.50 & 8.42 / 4.62 \\
+Nanobdellota (Arch 1, Arch.) & A:R358--B:F126 (\textit{trans}) & 0.60 & 11.15 & 27.65 (Cys106) & 19.51 & 6.10 / 3.93 \\
+M.EaeI (Arch 2, pos. ctrl) & B:R152--B:F78 (intra-$\beta$) & 0.49 & 1.87 & 25.07 (Cys79) & 19.06 & 7.53 / 2.86 \\
+M.HhaI + A. soli +1 (neg. ctrl) & A:R272--B:F137 (none) & 0.69 & 4.54 & 17.79 (Cys81) & 14.54 & 5.72 / 4.36 \\
+\end{longtable}
+}
+
+\newpage
+\section*{Supplementary Note S1: Extended Technical Audits and Parameters}
+
+\textbf{1. Viral reference sequences and phage P1 \gene{dmt} genomic coordinates.}
+In temperate \spname{Streptococcus pneumoniae} bacteriophage MM1 (GenBank \texttt{AJ302074}, \gene{orf13}/\gene{orf14}), the Frame-0 methyltransferase is a continuous 385-aa Arch 1 polypeptide carrying canonical Motif IX (\texttt{RKLTPRECWRLQ}) and Motif X intact in Frame 0. In \spname{Escherichia} bacteriophage P1 (GenBank \texttt{AF234172}: 66,412--68,676, + strand; Swiss-Prot \texttt{DAM\_BPP1} / \texttt{Q71TL0}), the 754-aa \gene{dmt} gene encodes an N-terminal C5-MTase (residues 1--473; active-site Cys78, Motif IX R385) fused to a C-terminal Dam N6-adenine methyltransferase (residues 485--754). Its embedded 163-codon stop-free +1 ORF spans \texttt{AF234172} nucleotides 66,710--67,201 (\gene{dmt} nucleotides 299--790; core motif \texttt{CLLSQVLE...QRYFLS}) and carries two internal in-frame \texttt{ATG} codons preceded by canonical \texttt{GGAG} Shine--Dalgarno motifs: one at \texttt{AF234172} nt 66,728 (7-nt spacer; 157-aa product) and one at nt 67,007 (8-nt spacer; 64-aa microprotein core).
+
+\textbf{2. Locked third-base positions in low-GC Arch 1 FPCQ loci.}
+Across all 10 strictly low-GC ($\text{GC3} \le 0.38$) homology-verified Arch 1 FPCQ loci spanning bacteria and DPANN archaea (\texttt{GCA\_017608045.1}, \texttt{GCA\_022072025.1}, \texttt{GCA\_005848555.1}, \texttt{GCA\_016699755.1}, \texttt{GCA\_900086705.1}, \texttt{GCA\_002355375.1}, \texttt{GCA\_033880585.1}, \texttt{GCA\_963663305.1}, \texttt{GCA\_016699515.1}, \texttt{GCA\_000620305.1}), six positions within the L-S-D-I-L-E block and the lysine of KYFLS---positions $+89$, $+91$, $+92$, $+93$, $+94$, and $+100$ relative to Motif IV PCQ---show 100\% (10/10) Frame-0 third-base identity despite amino-acid turnover in Frame 0.
+
+\textbf{3. Phylogenetic dataset composition and likelihood summary.}
+Tree 1 (Frame-0 catalytic core, Motifs I--VIII; 185 trimmed MAFFT L-INS-i columns; IQ-TREE 2 \texttt{Q.pfam+R6}, $\ln L = -22,815.88$) comprises 97 unique taxa: 29 Arch 1 FPCQ, 17 Arch 1 TPCQ (including phage P1 \gene{dmt} \texttt{AF234172} without Swiss-Prot duplication and all four DNA-verified UniProt bacterial TPCQ entries in Table~S3b), 9 Arch 1 SPCQ/SPCT, 1 \spname{Bacillota} SPCQ split-TRD/IX/X taxon (\texttt{GCA\_035934735.1} / \texttt{SplitTRD\_SPCQ\_Baci\_34735}), 3 canonical Arch 2, 7 Arch 3, 28 +1-less bacterial/phage/archaeal controls, 1 archaeal control (\texttt{M.MthTI}), and 2 eukaryotic outgroups (human \texttt{DNMT1} \texttt{P26358} and \texttt{TRDMT1} \texttt{O14717}). The 96-taxon sensitivity tree excluding long-branch taxon \texttt{A1\_SPCT\_Baci\_10645} (bl = 3.46) converged at $\ln L = -22,351.72$ under \texttt{Q.pfam+R6}. Tree 2 (CSLSDILE/KYFLS domain; 77 trimmed columns; \texttt{VT+G4}, $\ln L = -7,228.84$) comprises 67 taxa sharing 66 identical taxa with Tree 1 plus the non-shared \spname{Paenibacillus} Arch 2 $\beta$ subunit \texttt{A0A1I2CIH5} (bl = 2.16).
+
+\textbf{4. Rigid-core Kabsch superposition and homologous-register docking windows.}
+All 3D comparisons against \textit{cis} \texttt{AF-A0A6N9NLZ4-F1} and M.HhaI--DNA--SAH (\texttt{1MHT}) superimposed Chain A via Kabsch SVD strictly over rigid Rossmann-core anchors: Motif IV $[-4..+1]$ (explicitly excluding the mobile base-flipping loop M4$[+2..+8]$, which shifts $\sim 27$\,\AA\ upon DNA binding), Motif VI $[-3..+6]$, Motif VIII $[-3..+8]$, Motif IX $[0..+9]$ where matching consensus, and Motif X $[-1..+6]$ (46 C$\alpha$ atoms; 1MHT-to-A0A6N9NLZ4 core RMSD = 0.84\,\AA). Unaligned \textit{trans}-versus-\textit{cis} COM distances and backbone docking RMSDs were computed in homologous register across both the $[-6..+7]$ [C/G]SLSDILE block anchored at \texttt{G395} and the KYFLS/KFYLS C-terminal block anchored at \texttt{K409} to accommodate the 5- versus 6-aa inter-motif linker.
 
 \end{document}

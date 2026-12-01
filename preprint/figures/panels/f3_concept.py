@@ -28,21 +28,21 @@ def draw(fig):
 
     ax.add_patch(FancyBboxPatch((0.20, 0.35), 4.45, 5.10, boxstyle="round,pad=0,rounding_size=0.22",
                                 facecolor="white", ec=PAL["ink"], lw=0.85, zorder=1))
-    ax.text(2.42, 5.08, "Alternative models", ha="center", va="center", fontsize=6.3, fontweight="bold", color=PAL["muted"])
-    ax.text(2.42, 4.62, "Split (Arch 2) or fusion\n(Arch 3) is basal", ha="center", va="center", fontsize=5.8, color=PAL["muted"])
+    ax.text(2.42, 5.08, "Alternative models", ha="center", va="center", fontsize=6.3, fontweight="bold", color=PAL["ink"])
+    ax.text(2.42, 4.62, "Split (Arch 2) or fusion\n(Arch 3) is basal", ha="center", va="center", fontsize=5.8, color=PAL["ink"])
 
-    ax.plot([0.85, 1.55], [2.85, 2.85], lw=0.9, color=PAL["muted"])
-    ax.plot([1.55, 1.55], [2.10, 3.60], lw=0.9, color=PAL["muted"])
+    ax.plot([0.85, 1.55], [2.85, 2.85], lw=0.9, color=PAL["rule"])
+    ax.plot([1.55, 1.55], [2.10, 3.60], lw=0.9, color=PAL["rule"])
     ax.plot([1.55, 2.35], [3.60, 3.60], lw=0.9, color=PAL["arch2"])
     ax.plot([1.55, 2.35], [2.10, 2.10], lw=0.9, color=PAL["plus1"])
     _pill(ax, 2.42, 3.30, 1.95, 0.60, PAL["arch2"], "Arch 2 / 3", fs=5.6)
     _pill(ax, 2.42, 1.80, 1.95, 0.60, PAL["plus1"], "Arch 1 (+1)", fs=5.6)
     ax.text(2.42, 0.90, f"Rejected (AU test):\nArch 3 P = {au['H1_arch3_basal']:.3f}; Arch 2 P = {au['H2_arch2_basal']:.3f}",
-            ha="center", va="center", fontsize=5.4, style="italic", color=PAL["muted"])
+            ha="center", va="center", fontsize=5.4, style="italic", color=PAL["ink"])
 
     ax.add_patch(FancyBboxPatch((5.15, 0.35), 4.65, 5.10, boxstyle="round,pad=0,rounding_size=0.22",
-                                facecolor="white", ec=PAL["plus1"], lw=0.95, zorder=1))
-    ax.text(7.48, 5.08, "Supported model", ha="center", va="center", fontsize=6.3, fontweight="bold", color=PAL["plus1"])
+                                facecolor="white", ec=PAL["ink"], lw=0.85, zorder=1))
+    ax.text(7.48, 5.08, "Supported model", ha="center", va="center", fontsize=6.3, fontweight="bold", color=PAL["ink"])
     ax.text(7.48, 4.62, "Arch 1 (+1) arose first;\nArch 2 & 3 nested within", ha="center", va="center", fontsize=5.8, color=PAL["ink"])
 
     ax.plot([5.55, 6.10], [2.85, 2.85], lw=1.0, color=PAL["plus1"])

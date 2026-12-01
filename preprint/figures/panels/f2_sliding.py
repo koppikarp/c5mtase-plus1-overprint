@@ -10,7 +10,7 @@ def draw(fig):
 
     ax.axvspan(-30, 120, color=PAL["plus1_lt"], alpha=0.55, zorder=0)
     ax.axvspan(75, 118, color=PAL["plus1"], alpha=0.16, zorder=1)
-    ax.axhline(0.0, ls="--", lw=0.7, color=PAL["muted"], zorder=1)
+    ax.axhline(0.0, ls="--", lw=0.7, color=PAL["rule"], zorder=1)
     ax.axvline(0.0, ls=":", lw=0.7, color=PAL["motif4"], zorder=1)
     ax.axvline(120.0, ls=":", lw=0.7, color=PAL["plus1"], zorder=1)
 
@@ -28,10 +28,10 @@ def draw(fig):
         ax.fill_between(xs, ys - se, ys + se, color=col, alpha=0.14, lw=0, zorder=2)
         ax.plot(xs, ys, marker=mk, ms=3.4, lw=lw, color=col, label=lbl, zorder=3)
 
-    ax.text(3, 0.51, "Motif IV\n(PCQ)", fontsize=5.5, color=PAL["motif4"], ha="left", va="top", fontweight="bold")
-    ax.text(90, 0.53, "CSLSDILE\n/ KYFLS", fontsize=5.4, color=PAL["plus1"], ha="center", va="top", fontweight="bold")
-    ax.text(124, 0.30, "+1 stop\ncliff", fontsize=5.4, color=PAL["plus1"], ha="left", va="top")
-    ax.text(-26, -0.15, "+1 ORF span", fontsize=5.2, color=PAL["plus1"], ha="left", va="bottom", style="italic")
+    ax.text(3, 0.51, "Motif IV\n(PCQ)", fontsize=5.5, color=PAL["ink"], ha="left", va="top", fontweight="bold")
+    ax.text(90, 0.53, "CSLSDILE\n/ KYFLS", fontsize=5.4, color=PAL["ink"], ha="center", va="top", fontweight="bold")
+    ax.text(124, 0.30, "+1 stop\ncliff", fontsize=5.4, color=PAL["ink"], ha="left", va="top")
+    ax.text(-26, -0.15, "+1 ORF span", fontsize=5.2, color=PAL["ink"], ha="left", va="bottom", style="italic")
 
     ax.set_xlim(-55, 215)
     ax.set_ylim(-0.17, 0.58)

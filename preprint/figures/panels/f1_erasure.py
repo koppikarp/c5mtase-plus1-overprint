@@ -27,12 +27,12 @@ def draw(fig):
             edgecolor=PAL["plus1"], linewidth=0.75, label="Deleted / missing")
 
     ax.text(56, 2, f"{n_del}/{n_aud} deleted ({pct_del:.0f}%)", ha="center", va="center",
-            fontsize=5.9, fontweight="bold", color=PAL["plus1"])
+            fontsize=5.9, fontweight="bold", color=PAL["ink"])
     ax.text(pct_act / 2.0, 2, str(n_act), ha="center", va="center", fontsize=5.9, fontweight="bold", color="white")
     ax.text(50, 1, f"{u['pfam_hits']} Pfam / {u['interpro_hits']} InterPro", ha="center", va="center",
-            fontsize=5.9, fontweight="bold", color=PAL["plus1"])
+            fontsize=5.9, fontweight="bold", color=PAL["ink"])
     ax.text(50, 0, f"{u['pdb_cath_foldseek_hits_e_lt_1']} PDB / CATH (E < 1)", ha="center", va="center",
-            fontsize=5.9, fontweight="bold", color=PAL["plus1"])
+            fontsize=5.9, fontweight="bold", color=PAL["ink"])
 
     ax.set_yticks(y)
     ax.set_yticklabels(cats, fontsize=5.6)

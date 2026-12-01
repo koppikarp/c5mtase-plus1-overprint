@@ -21,7 +21,7 @@ def draw(fig):
     y = np.arange(len(order))[::-1]
     rng = np.random.default_rng(42)
 
-    ax.axvline(0.50, ls=":", lw=0.75, color=PAL["muted"], zorder=0)
+    ax.axvline(0.50, ls=":", lw=0.75, color=PAL["rule"], zorder=0)
     for yi, (k, lbl, col) in zip(y, order):
         r = rec[k]
         vals = np.array(r["iptm_5"])

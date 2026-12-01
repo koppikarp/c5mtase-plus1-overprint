@@ -36,7 +36,7 @@ def draw(fig):
     _box(ax, 5.10, 3.65, 4.70, 1.85, fc="white", ec=PAL["ink"], lw=0.8)
     ax.text(7.45, 5.20, "2. Superpose onto cis & DNA", ha="center", va="center", fontsize=6.1, fontweight="bold", color=PAL["ink"])
     _box(ax, 5.42, 3.88, 1.45, 0.98, fc=PAL["frame0_lt"], ec=PAL["frame0"], lw=0.8, r=0.22)
-    ax.text(6.14, 4.37, "MTase\n(Kabsch)", ha="center", va="center", fontsize=5.5, color=PAL["frame0"], fontweight="bold")
+    ax.text(6.14, 4.37, "MTase\n(Kabsch)", ha="center", va="center", fontsize=5.5, color=PAL["ink"], fontweight="bold")
     _box(ax, 7.05, 3.98, 0.72, 0.78, fc=PAL["motif9"], ec="none", r=0.14)
     ax.text(7.41, 4.37, "R1", ha="center", va="center", fontsize=5.9, fontweight="bold", color="white")
     _box(ax, 8.18, 3.98, 1.32, 0.78, fc=PAL["plus1"], ec=PAL["arch3"], lw=1.0, r=0.16)
@@ -49,11 +49,11 @@ def draw(fig):
             fontsize=6.1, fontweight="bold", color=PAL["ink"])
 
     items = [
-        (0.45, PAL["arch2"], "Positive control", "M.EaeI α + β\n(known dimer)"),
-        (3.60, PAL["plus1"], "Arch 1 tests (×4)", "Phage P1, Bacteria,\nDPANN Archaea"),
-        (6.85, PAL["ctrl"], "Negative control", "+1-less M.HhaI\n+ A. soli +1"),
+        (0.45, PAL["arch2"], "Positive control", "M.EaeI $\\alpha + \\beta$\n(known dimer)"),
+        (3.60, PAL["plus1"], "Arch 1 tests ($\\times 4$)", "Phage P1, Bacteria,\nDPANN Archaea"),
+        (6.85, PAL["ink"], "Negative control", "+1-less M.HhaI\n+ A. soli +1"),
     ]
     for ix, col, h1, h2 in items:
-        _box(ax, ix, 0.62, 2.72, 1.92, fc="white", ec=col, lw=0.95, r=0.16, zorder=3)
-        ax.text(ix + 1.36, 2.15, h1, ha="center", va="center", fontsize=5.9, fontweight="bold", color=col, zorder=4)
+        _box(ax, ix, 0.62, 2.72, 1.92, fc="white", ec=PAL["ink"], lw=0.85, r=0.16, zorder=3)
+        ax.text(ix + 1.36, 2.15, h1, ha="center", va="center", fontsize=5.9, fontweight="bold", color=PAL["ink"], zorder=4)
         ax.text(ix + 1.36, 1.28, h2, ha="center", va="center", fontsize=5.6, color=PAL["ink"], linespacing=1.3, zorder=4)

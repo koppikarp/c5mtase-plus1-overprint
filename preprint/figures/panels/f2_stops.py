@@ -40,11 +40,11 @@ def draw(fig):
 
     ax.plot([-w / 2, -w / 2, w / 2, w / 2], [11.6, 12.4, 12.4, 11.6], lw=0.75, color=PAL["ink"])
     ax.text(0.05, 12.9, f"{obs_meds[0]:.0f} vs. {null_meds[0]:.1f} stops\n{_fmt_p(p_null_p1)} ({r_p1['n_obs_lt_null']}/{d['n_cases']})",
-            ha="center", va="bottom", fontsize=5.35, fontweight="bold", color=PAL["plus1"])
+            ha="center", va="bottom", fontsize=5.35, fontweight="bold", color=PAL["ink"])
     ax.text(2.0, 10.6, "TTA/CTA\nshadow", ha="center", va="bottom", fontsize=4.85,
-            color=PAL["muted"], style="italic")
+            color=PAL["ink"], style="italic")
     ax.text(2.70, 18.6, f"Within-gene +1 < all 4 frames\n(exact Wilcoxon max {_fmt_p(p_wg_max)})",
-            ha="center", va="top", fontsize=5.15, color=PAL["muted"])
+            ha="center", va="top", fontsize=5.15, color=PAL["ink"])
 
     ax.set_xticks(x)
     ax.set_xticklabels([f"Frame {f}" for f in frames], fontsize=6.0)

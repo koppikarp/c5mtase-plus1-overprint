@@ -34,12 +34,12 @@ def draw(fig):
                       closed=True, facecolor=fc, edgecolor=PAL["ink"], linewidth=0.5, zorder=3)
         ax.add_patch(tri)
         ax.text(x + dx + 0.16, y + (0.12 if sub else 0.0), label,
-                ha="left", va="center", fontsize=5.75, fontweight="bold" if bold else "normal", color=tc)
+                ha="left", va="center", fontsize=5.75, fontweight="bold" if bold else "normal", color=PAL["ink"])
         if sub:
-            ax.text(x + dx + 0.16, y - 0.23, sub, ha="left", va="center", fontsize=5.1, color=PAL["muted"])
+            ax.text(x + dx + 0.16, y - 0.23, sub, ha="left", va="center", fontsize=5.1, color=PAL["ink"])
 
     def badge(x, y, txt, col=PAL["ink"], va="bottom"):
-        ax.text(x, y, txt, ha="right", va=va, fontsize=4.85, fontweight="bold", color=col,
+        ax.text(x, y, txt, ha="right", va=va, fontsize=4.85, fontweight="bold", color=PAL["ink"],
                 bbox=dict(boxstyle="round,pad=0.09", fc="white", ec="none", alpha=0.88), zorder=5)
 
     # Root at x=0.2, y=3.6

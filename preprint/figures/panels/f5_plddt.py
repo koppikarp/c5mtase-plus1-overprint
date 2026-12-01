@@ -13,7 +13,7 @@ def draw(fig):
     ax.axvspan(0, 20, color=PAL["plus1_lt"], alpha=0.65, zorder=0)
     ax.axvline(0, ls=":", lw=0.65, color=PAL["plus1"], zorder=1)
     ax.axvline(-13, ls="--", lw=0.75, color=PAL["ink"], zorder=1)
-    ax.axhline(70, ls=":", lw=0.6, color=PAL["muted"], zorder=0)
+    ax.axhline(70, ls=":", lw=0.6, color=PAL["rule"], zorder=0)
 
     specs = [
         ("phagep1_arch1_dmt_trans_64aa_core", "P1 64aa core (ipTM 0.83)", PAL["plus1"], 1.85, "-"),
@@ -29,10 +29,10 @@ def draw(fig):
         ax.plot(xs, pl, lw=lw, ls=ls, color=col, label=lbl, zorder=3)
 
     ax.text(-16, 104, "P1 64aa\nSD+ATG", ha="right", va="top", fontsize=5.4, fontweight="bold", color=PAL["ink"])
-    ax.text(10, 104, "CSLSDILE..KYFLS", ha="center", va="top", fontsize=5.4, fontweight="bold", color=PAL["plus1"])
-    ax.text(-112, 71.5, "pLDDT 70", ha="left", va="bottom", fontsize=5.2, color=PAL["muted"])
-    ax.text(-94, 86, "Low-pLDDT N-term\n(ΔN41–46 in M.EcoHK31I)", ha="left", va="center",
-            fontsize=5.2, style="italic", color=PAL["muted"],
+    ax.text(10, 104, "CSLSDILE..KYFLS", ha="center", va="top", fontsize=5.4, fontweight="bold", color=PAL["ink"])
+    ax.text(-112, 71.5, "pLDDT 70", ha="left", va="bottom", fontsize=5.2, color=PAL["ink"])
+    ax.text(-94, 86, "Low-pLDDT N-term\n($\\Delta$N41–46 in M.EcoHK31I)", ha="left", va="center",
+            fontsize=5.2, style="italic", color=PAL["ink"],
             bbox=dict(fc="white", ec="none", alpha=0.85, pad=0.8))
 
     ax.set_xlim(-115, 55)

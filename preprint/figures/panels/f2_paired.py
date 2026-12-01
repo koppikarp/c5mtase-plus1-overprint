@@ -15,7 +15,7 @@ def draw(fig):
     ax = fig.add_subplot(111)
     d = json.loads((DATA_DIR / "selection_4d_and_stop_stats.json").read_text())
 
-    ax.axhline(0.0, ls="--", lw=0.65, color=PAL["muted"], zorder=0)
+    ax.axhline(0.0, ls="--", lw=0.65, color=PAL["rule"], zorder=0)
 
     groups = [
         ("fpcq_overprinted", 0.0, 1.0, PAL["plus1"], "FPCQ"),

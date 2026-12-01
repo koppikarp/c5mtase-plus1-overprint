@@ -18,16 +18,16 @@ PREPRINT = ROOT / "preprint"
 RENDERED = PREPRINT / "figures/rendered"
 
 PAL = {
-    "ARCH1_FPCQ": "#C85A3F",
-    "ARCH1_TPCQ": "#B03A2E",
-    "ARCH1_SPCQ": "#D97B48",
-    "ARCH2": "#8E4B78",
-    "ARCH2_SPLIT_TRD": "#A36490",
-    "ARCH3": "#22859A",
-    "NOp1": "#7E848C",
-    "OUT": "#4A6FA5",
-    "ink": "#111111",
-    "muted": "#5C6168",
+    "ARCH1_FPCQ": "#A50F15",      # Deep Red primary accent
+    "ARCH1_TPCQ": "#7A0A10",      # Dark Deep Red variant
+    "ARCH1_SPCQ": "#E69F00",      # Okabe-Ito Orange
+    "ARCH2": "#CC79A7",           # Okabe-Ito Reddish Purple
+    "ARCH2_SPLIT_TRD": "#9E4F7C", # Dark Reddish Purple
+    "ARCH3": "#0072B2",           # Okabe-Ito Blue
+    "NOp1": "#AEB8C0",            # Neutral structural gray (tips only)
+    "OUT": "#009E73",             # Okabe-Ito Bluish Green
+    "ink": "#000000",             # Pure black for all text
+    "rule": "#D6DDE3",            # Subtle neutral rule gray
 }
 
 
@@ -223,20 +223,20 @@ def plot_tree(ax, root, title, max_x_pad=0.42, font_sz=4.3, cap_bl=None):
         xn, yn = x_map[n], y_map[n]
         if n.is_leaf():
             col = tip_color(n.name)
-            ax.scatter([xn], [yn], s=5.5, color=col, zorder=4, linewidths=0)
+            ax.scatter([xn], [yn], s=6.5, color=col, zorder=4, linewidths=0)
             lbl = n.name
             if cap_bl is not None and n.length > cap_bl:
                 lbl += f" [bl={n.length:.2f}]"
             ax.text(xn + xmax * 0.015, yn, lbl, fontsize=font_sz, va="center", ha="left",
-                    color=col if col != PAL["NOp1"] else "#555B62", family="Arial")
+                    color="#000000", family="Helvetica")
             return
         ys = [y_map[c] for c in n.children]
-        ax.plot([xn, xn], [min(ys), max(ys)], color="#222222", lw=0.45, zorder=2)
+        ax.plot([xn, xn], [min(ys), max(ys)], color="#000000", lw=0.45, zorder=2)
         for c in n.children:
             xc, yc = x_map[c], y_map[c]
-            col = tip_color(c.name) if c.is_leaf() else "#222222"
+            col = tip_color(c.name) if c.is_leaf() else "#000000"
             ls = "--" if (cap_bl is not None and c.is_leaf() and c.length > cap_bl) else "-"
-            ax.plot([xn, xc], [yc, yc], color=col if c.is_leaf() else "#222222", lw=0.48, ls=ls, zorder=2)
+            ax.plot([xn, xc], [yc, yc], color=col if c.is_leaf() else "#000000", lw=0.48, ls=ls, zorder=2)
             draw_node(c)
         # IQ-TREE 2 SH-aLRT / UFBoot2 support label for well-supported internal nodes
         if n is not root and n.name:
@@ -245,7 +245,7 @@ def plot_tree(ax, root, title, max_x_pad=0.42, font_sz=4.3, cap_bl=None):
                     sh_v, uf_v = [float(x) for x in n.name.split("/", 1)]
                     if uf_v >= 70 or sh_v >= 80:
                         ax.text(xn - xmax * 0.008, yn + 0.16, f"{int(round(sh_v))}/{int(round(uf_v))}",
-                                fontsize=3.25, ha="right", va="bottom", color="#555555", family="Arial")
+                                fontsize=3.25, ha="right", va="bottom", color="#000000", family="Helvetica")
                 except ValueError:
                     pass
             else:
@@ -253,19 +253,19 @@ def plot_tree(ax, root, title, max_x_pad=0.42, font_sz=4.3, cap_bl=None):
                     sh = float(n.name)
                     if sh >= 0.70:
                         ax.text(xn - xmax * 0.008, yn + 0.18, f"{int(round(sh * 100))}",
-                                fontsize=3.5, ha="right", va="bottom", color="#555555", family="Arial")
+                                fontsize=3.5, ha="right", va="bottom", color="#000000", family="Helvetica")
                 except ValueError:
                     pass
 
     draw_node(root)
     # Scale bar
     sb = 0.5
-    ax.plot([0.0, sb], [-2.2, -2.2], color="#111111", lw=0.9)
-    ax.text(sb / 2.0, -3.2, f"{sb:.1f} sub/site", fontsize=4.8, ha="center", va="top", color="#111111", family="Arial")
+    ax.plot([0.0, sb], [-2.2, -2.2], color="#000000", lw=0.9)
+    ax.text(sb / 2.0, -3.2, f"{sb:.1f} sub/site", fontsize=4.8, ha="center", va="top", color="#000000", family="Helvetica")
     ax.set_xlim(-xmax * 0.03, xmax * (1.0 + max_x_pad))
     ax.set_ylim(-4.5, n_leaves + 0.8)
     ax.axis("off")
-    ax.set_title(title, fontsize=7.5, fontweight="bold", loc="left", pad=4, family="Arial")
+    ax.set_title(title, fontsize=7.5, fontweight="bold", loc="left", pad=4, color="#000000", family="Helvetica")
 
 
 def build_supp_fig1():
@@ -274,14 +274,22 @@ def build_supp_fig1():
     t2 = parse_newick((DATA / "phylogeny/tree2_cslsdile_domain_iqtree.treefile").read_text())
     t2 = reroot_on_outgroup(t2, lambda nm: nm.startswith("A3_") or nm == "A2_UP_A0A1I2_Paeni")
 
-    plt.rcParams["font.family"] = "Arial"
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.4, 9.8), gridspec_kw={"width_ratios": [1.14, 1.0]})
-    fig.subplots_adjust(left=0.02, right=0.99, top=0.94, bottom=0.05, wspace=0.06)
+    plt.rcParams.update({
+        "font.family": "sans-serif",
+        "font.sans-serif": ["Helvetica", "Helvetica Neue", "Arial"],
+        "font.monospace": ["Menlo", "DejaVu Sans Mono"],
+        "mathtext.fontset": "cm",
+        "text.hinting": "none",
+        "pdf.fonttype": 42,
+        "ps.fonttype": 42,
+    })
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.0, 8.6), gridspec_kw={"width_ratios": [1.14, 1.0]})
+    fig.subplots_adjust(left=0.02, right=0.99, top=0.935, bottom=0.05, wspace=0.06)
 
     plot_tree(ax1, t1, "a   Frame-0 C5-MTase IQ-TREE 2 (Tree 1, n = 97, Q.pfam+R6)",
-              max_x_pad=0.58, font_sz=4.15, cap_bl=2.2)
+              max_x_pad=0.62, font_sz=3.9, cap_bl=2.2)
     plot_tree(ax2, t2, "b   CSLSDILE/KYFLS IQ-TREE 2 (Tree 2, n = 67, VT+G4)",
-              max_x_pad=0.62, font_sz=4.35, cap_bl=1.8)
+              max_x_pad=0.66, font_sz=4.1, cap_bl=1.8)
 
     # Shared top legend
     handles = [
@@ -295,7 +303,7 @@ def build_supp_fig1():
         plt.Line2D([], [], marker="o", ls="none", ms=4.5, color=PAL["OUT"], label="Euk. outgroup"),
     ]
     fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.992), ncol=4,
-               frameon=False, fontsize=5.8, handletextpad=0.25, columnspacing=1.0)
+               frameon=False, fontsize=5.8, handletextpad=0.25, columnspacing=1.0, labelcolor="#000000")
 
     RENDERED.mkdir(parents=True, exist_ok=True)
     fig.savefig(RENDERED / "supp_fig1_full_trees.pdf")
@@ -435,20 +443,23 @@ def build_supplement_tex():
     t4_rows = [
         ("4D non-stop-risk excess (Arch 1 FPCQ, $n=13$ loci / 51 pairs)", "Inside vs.\\ outside (paired 1-sided Wilcoxon)", "Med. $+0.258$ vs.\\ $+0.015$ (13/13)", fmt_p(pv["fpcq_gene_wilcoxon_in_vs_out"])),
         ("4D non-stop-risk excess (Arch 1 TPCQ/SPCQ, $n=7$ loci / 12 pairs)", "Inside vs.\\ outside (paired 1-sided Wilcoxon)", "Med. $+0.225$ vs.\\ $+0.035$ (6/7)", fmt_p(pv["tspcq_gene_wilcoxon_in_vs_out"])),
-        ("4D inside excess: FPCQ vs.\\ +1-less controls ($n=13$ vs.\\ 26)", "Between-group 1-sided Mann--Whitney $U$", "Med. $+0.258$ vs.\\ $+0.030$", fmt_p(pv["fpcq_vs_ctrl_in_excess_mwu_p"])),
+        ("4D inside excess: FPCQ vs.\\ +1-less controls ($n=13$ vs.\\ 26)", "Between-group MWU (1-sided / 2-sided)", "Med. $+0.258$ vs.\\ $+0.030$", f"{fmt_p(pv['fpcq_vs_ctrl_in_excess_mwu_p'])} / {fmt_p(pv['fpcq_vs_ctrl_in_excess_mwu_p']*2)}"),
         ("4D inside$-$outside $\\Delta$: FPCQ vs.\\ controls ($n=13$ vs.\\ 26)", "Between-group 1-sided Mann--Whitney $U$", "Delta enrichment", fmt_p(pv["fpcq_vs_ctrl_delta_mwu_p"])),
-        ("4D inside excess: TPCQ/SPCQ vs.\\ controls ($n=7$ vs.\\ 26)", "Between-group 1-sided Mann--Whitney $U$", "Med. $+0.225$ vs.\\ $+0.030$", fmt_p(pv["tspcq_vs_ctrl_in_excess_mwu_p"])),
+        ("4D inside excess: TPCQ/SPCQ vs.\\ controls ($n=7$ vs.\\ 26)", "Between-group MWU (1-sided / 2-sided)", "Med. $+0.225$ vs.\\ $+0.030$", f"{fmt_p(pv['tspcq_vs_ctrl_in_excess_mwu_p'])} / {fmt_p(pv['tspcq_vs_ctrl_in_excess_mwu_p']*2)}"),
+        ("4D inside$-$outside $\\Delta$: TPCQ/SPCQ vs.\\ controls ($n=7$ vs.\\ 26)", "Between-group 1-sided Mann--Whitney $U$", "Delta enrichment", fmt_p(pv["tspcq_vs_ctrl_delta_mwu_p"])),
         ("4D disjoint non-overlapping pairs (200 random matchings)", "Zero genome reuse (paired 1-sided Wilcoxon)", f"Med. frac in$>$out {dj['random_matchings_median_frac_in_gt_out']*100:.1f}\\%", fmt_p(dj["random_matchings_median_p_greater"])),
         ("4D greedy disjoint FPCQ vs.\\ disjoint controls (6 vs.\\ 10 pairs)", "Zero genome reuse (1-sided MWU)", f"Med. $+{dj['greedy_med_in_excess']:.3f}$ inside", fmt_p(dj["greedy_vs_ctrl_in_mwu_p_greater"])),
-        ("5-frame stop purge: Frame +1 vs.\\ flanking null ($n=30$ genomes)", "Exact 1-sided paired Wilcoxon (1,000 null reps)", "Obs. med. 0.0 vs.\\ null 4.7 (30/30)", fmt_p(pv["stop_purge_plus1_vs_flanking_null_p_1s"])),
+        ("5-frame stop purge: Frame +1 vs.\\ flanking null ($n=30$ genomes)", "Exact paired Wilcoxon (1-sided / 2-sided)", "Obs. med. 0.0 vs.\\ null 4.7 (30/30)", f"{fmt_p(pv['stop_purge_plus1_vs_flanking_null_p_1s'])} / {fmt_p(pv['stop_purge_plus1_vs_flanking_null_p_2s'])}"),
         ("5-frame stop purge: low all-codon $\\text{GC3} \\le 0.45$ ($n=14$)", "Exact 1-sided paired Wilcoxon vs.\\ flanking null", "Obs. med. 0.0 vs.\\ null 6.8 (14/14)", fmt_p(st_low["obs_vs_flanking_null_wilcoxon"]["+1"]["wilcoxon_p_less"])),
-        ("5-frame stop purge: Frame +1 vs.\\ all 4 other frames ($n=30$)", "Within-gene max 1-sided paired Wilcoxon", "Max $P$ across $+2, -0, -1, -2$", fmt_p(pv["stop_purge_within_gene_max_p_1s"])),
+        ("5-frame stop purge: Frame +1 vs.\\ all 4 other frames ($n=30$)", "Within-gene max paired Wilcoxon (1s / 2s)", "Max $P$ across $+2, -0, -1, -2$", f"{fmt_p(pv['stop_purge_within_gene_max_p_1s'])} / {fmt_p(pv['stop_purge_within_gene_max_p_2s'])}"),
         ("Frame $-0$ shadowing: \\texttt{TTA}/\\texttt{CTA} vs.\\ \\texttt{TCA} ($n=30$)", "Exact paired Wilcoxon vs.\\ flanking null", "TTA/CTA 1.20 vs.\\ 3.24; TCA 1.20 vs.\\ 1.19", f"{fmt_p(pv['stop_purge_minus0_tta_cta_p_1s'])} / {fmt_p(pv['stop_purge_minus0_tca_p_2s'])}"),
-        ("+1 AA preservation at Frame-0-divergent sites ($n=13$ vs.\\ 26)", "Gene-level 1-sided MWU (disjoint 6 vs.\\ 10)", f"{aa['gene_level']['case_median']*100:.1f}\\% vs.\\ {aa['gene_level']['ctrl_median']*100:.1f}\\% ({aa['disjoint_pairs']['case_median']*100:.1f}\\% vs.\\ {aa['disjoint_pairs']['ctrl_median']*100:.1f}\\%)", f"{fmt_p(pv['plus1_aa_preservation_gene_mwu_p'])} ({fmt_p(pv['plus1_aa_preservation_disjoint_mwu_p'])})"),
+        ("+1 AA preservation at Frame-0-divergent sites ($n=13$ vs.\\ 26)", "Gene-level MWU (1s / 2s; disjoint 6 vs.\\ 10)", f"{aa['gene_level']['case_median']*100:.1f}\\% vs.\\ {aa['gene_level']['ctrl_median']*100:.1f}\\% ({aa['disjoint_pairs']['case_median']*100:.1f}\\% vs.\\ {aa['disjoint_pairs']['ctrl_median']*100:.1f}\\%)", f"{fmt_p(pv['plus1_aa_preservation_gene_mwu_p'])} / {fmt_p(pv['plus1_aa_preservation_gene_mwu_p_2s'])} ({fmt_p(pv['plus1_aa_preservation_disjoint_mwu_p'])})"),
         ("Phylogeny Tree 1: Arch 3 monophyly ($n=7$ taxa, 4 phyla)", "IQ-TREE 2 Q.pfam+R6 (SH-aLRT / UFBoot2)", f"SH {ks['Arch3_monophyly_tree1']['sh_alrt']:.1f}\\%, UFBoot {ks['Arch3_monophyly_tree1']['ufboot']:.0f}\\%", "Drop-LB: 98.7\\% / 100\\%"),
         ("Phylogeny Tree 1: TPCQ + Arch 3 superclade ($n=29$ taxa)", "IQ-TREE 2 Q.pfam+R6 (SH-aLRT / UFBoot2)", f"SH {ks['TPCQ_Arch3_superclade_tree1']['sh_alrt']:.1f}\\%, UFBoot {ks['TPCQ_Arch3_superclade_tree1']['ufboot']:.0f}\\%", "Drop-LB: 99.1\\% / 100\\%"),
-        ("Phylogeny Tree 1: Arch 2 monophyly / parent clade ($n=3$ / 5)", "IQ-TREE 2 Q.pfam+R6 (SH-aLRT / UFBoot2)", f"SH {ks['Arch2_monophyly_tree1']['sh_alrt']:.1f}\\% / {ks['Arch2_parent_clade_tree1']['sh_alrt']:.1f}\\%, UF {ks['Arch2_monophyly_tree1']['ufboot']:.0f}\\% / {ks['Arch2_parent_clade_tree1']['ufboot']:.0f}\\%", "Drop-LB: 63.8\\% / 67\\%"),
+        ("Phylogeny Tree 1: Arch 2 monophyly / inner 5 / outer 7", "IQ-TREE 2 Q.pfam+R6 (SH-aLRT / UFBoot2)", f"59.9/65\\%, 88.3/69\\%, 92.2/85\\%", "Drop-LB: 63.8/67\\%, 88.0/77\\%"),
         ("Phylogeny Tree 1: Bacillota Split-TRD/IX/X in SPCQ ($n=6$)", "IQ-TREE 2 Q.pfam+R6 (SH-aLRT / UFBoot2)", f"SH {ks['Bacillota_SPCQ_SplitTRD_clade_tree1']['sh_alrt']:.1f}\\%, UFBoot {ks['Bacillota_SPCQ_SplitTRD_clade_tree1']['ufboot']:.0f}\\%", "Drop-LB: 77.2\\% / 76\\%"),
+        ("Phylogeny Tree 1: DPANN in Patescibacteriota / Bact. FPCQ", "IQ-TREE 2 Q.pfam+R6 (SH-aLRT / UFBoot2)", f"80.7/72\\% ($n=3$); 89.0/66\\% ($n=25$)", "HGT into Archaea"),
+        ("Phylogeny Tree 1: +1-less control clusters", "IQ-TREE 2 Q.pfam+R6 (SH-aLRT / UFBoot2)", "HhaI/Dcm/EcoRII/MTM1: 99.7/95\\%", "MthTI/HaeIII: 96/98\\%, SssI: 71/63\\%"),
         ("Patristic congruence Tree 1 vs.\\ Tree 2 (all 66 shared taxa)", "Pearson $r$ / Spearman $\\rho$ (5,000 Mantel perms)", f"$r = {ms['all_shared']['pearson_r']:.3f}$, $\\rho = {ms['all_shared']['spearman_rho']:.3f}$", fmt_p(ms["all_shared"]["mantel_p_pearson"])),
         ("Patristic congruence excl.\\ long-branch outlier (65 taxa)", "Pearson $r$ / Spearman $\\rho$ (5,000 Mantel perms)", f"$r = {ms['all_shared_no_longbranch_outlier']['pearson_r']:.3f}$, $\\rho = {ms['all_shared_no_longbranch_outlier']['spearman_rho']:.3f}$", fmt_p(ms["all_shared_no_longbranch_outlier"]["mantel_p_pearson"])),
         ("Patristic congruence Arch 3 only (zero DNA overlap, $n=7$)", "Pearson $r$ / Spearman $\\rho$ (5,000 Mantel perms)", f"$r = {ms['arch3_only_zero_overlap']['pearson_r']:.3f}$, $\\rho = {ms['arch3_only_zero_overlap']['spearman_rho']:.3f}$", fmt_p(ms["arch3_only_zero_overlap"]["mantel_p_pearson"])),
@@ -464,7 +475,21 @@ def build_supplement_tex():
         )
     au_lines = "\n".join(au_rows)
 
-    # Table S5: Per-model AF3 benchmark (all 30 models)
+    # Table S4c: Complete 5-frame stop-codon audit (n=30 canonical-PCQ Arch 1 genomes)
+    obs_null = st["obs_vs_flanking_null_wilcoxon"]
+    wg = st["within_gene_wilcoxon_plus1_lt_other"]
+    t4c_rows = []
+    for fr in ["+1", "+2", "-0", "-1", "-2"]:
+        d = obs_null[fr]
+        wg_str = "Reference" if fr == "+1" else f"{fmt_p(wg[fr]['p_less'])} / {fmt_p(wg[fr]['p_twosided'])}"
+        t4c_rows.append(
+            f"Frame ${fr}$ & {d['obs_median']:.1f} ({d['obs_mean']:.2f}) & "
+            f"{d['null_median']:.1f} ({d['null_mean']:.2f}) & {d['n_obs_lt_null']}/30 & "
+            f"{fmt_p(d['wilcoxon_p_less'])} / {fmt_p(d['wilcoxon_p_twosided'])} & {wg_str} \\\\"
+        )
+    t4c_lines = "\n".join(t4c_rows)
+
+    # Table S5a & S5b: Per-model AF3 benchmark + structural superposition/proximity summary
     nice_af3 = {
         "posctrl_arch2_eaei_trans": "M.EaeI (Arch 2, pos. ctrl)",
         "phagep1_arch1_dmt_trans_64aa_core": "Phage P1 dmt + 64aa (A1)",
@@ -485,13 +510,39 @@ def build_supplement_tex():
             )
     t5_lines = "\n".join(t5_rows)
 
+    # Table S5b: Residue-pair mappings and active-site / DNA / SAH distances
+    pair_map = {
+        "posctrl_arch2_eaei_trans": "B:R152--B:F78 (intra-$\\beta$)",
+        "phagep1_arch1_dmt_trans_64aa_core": "A:R385--B:F30 (\\textit{trans})",
+        "phagep1_arch1_dmt_trans_157aa": "A:R385--B:F123 (\\textit{trans})",
+        "bact_arch1_asoli_trans": "A:R339--B:F137 (\\textit{trans})",
+        "arch_arch1_nanob_trans": "A:R358--B:F126 (\\textit{trans})",
+        "negctrl_hhai_asoli_trans": "A:R272--B:F137 (none)",
+    }
+    cis = af3["cis_reference"]
+    t5b_rows = [
+        f"AF-A0A6N9NLZ4-F1 (A3 \\textit{{cis}} ref) & R290--Y411 (\\textit{{cis}}) & 0.00 & 0.00 & {cis['cys_min_dist_ca']:.2f} (Cys{cis['active_cys_resnum']}) & {cis['sah_min_dist_ca']:.2f} & {cis['dna_min_dist_ca']:.2f} / {cis['dna_min_dist_heavy']:.2f} \\\\"
+    ]
+    for rec in af3["trans_complexes"]:
+        nm = esc(nice_af3.get(rec["name"], rec["name"]))
+        pm = pair_map.get(rec["name"], esc(rec["r1_partner"]))
+        cys_n = rec.get("chainA_active_cys_resnum", "?")
+        t5b_rows.append(
+            f"{nm} & {pm} & {rec['chainA_rigid_rmsd_mean']:.2f} & {rec['internal_fold_rmsd_mean']:.2f} & "
+            f"{rec['cys_min_dist_ca_mean']:.2f} (Cys{cys_n}) & {rec['sah_min_dist_ca_mean']:.2f} & "
+            f"{rec['dna_min_dist']:.2f} / {rec['dna_min_dist_heavy_mean']:.2f} \\\\"
+        )
+    t5b_lines = "\n".join(t5b_rows)
+
     derep = phage["dereplicated_prevalence"]
     derep_note = (
-        f"Dereplicated phage prevalence across all 230 C5-MTases: "
+        f"Motif IV denominator breakdown across all 230 INPHARED phage C5-MTases: "
+        f"FPCQ 32/117 (27.4\\%), TPCQ 7/8 (87.5\\%), SPCQ 0/16, and 89 other Motif IV variants (0/89: 29 YPCQ, 15 IPCQ, 10 VPCS, 10 FPCT, 2 SPCT, and 23 minor variants). "
+        f"Dereplicated phage prevalence (0 mixed clusters at all thresholds): "
         f"$<95\\%$ identity: {derep['lt_95pct']['n_overprinted_clusters']}/{derep['lt_95pct']['n_clusters']} clusters "
         f"({derep['lt_95pct']['pct_overprinted']:.1f}\\%); "
         f"$<90\\%$ identity: {derep['lt_90pct']['n_overprinted_clusters']}/{derep['lt_90pct']['n_clusters']} clusters "
-        f"({derep['lt_90pct']['pct_overprinted']:.1f}\\%, TPCQ 5/6 [83.3\\%], FPCQ 10/47 [21.3\\%]); "
+        f"({derep['lt_90pct']['pct_overprinted']:.1f}\\%, TPCQ 5/6 [83.3\\%], FPCQ 10/47 [21.3\\%], SPCQ 0/10); "
         f"$<80\\%$ identity: {derep['lt_80pct']['n_overprinted_clusters']}/{derep['lt_80pct']['n_clusters']} clusters "
         f"({derep['lt_80pct']['pct_overprinted']:.1f}\\%, TPCQ 5/6 [83.3\\%])."
     )
@@ -512,18 +563,19 @@ def build_supplement_tex():
 \usepackage[hidelinks]{{hyperref}}
 \urlstyle{{same}}
 
-\setmainfont{{Arial}}[
+\setmainfont{{Helvetica}}[
   Scale=0.92,
-  BoldFont={{Arial Bold}},
-  ItalicFont={{Arial Italic}},
-  BoldItalicFont={{Arial Bold Italic}}
+  BoldFont={{Helvetica Bold}},
+  ItalicFont={{Helvetica Oblique}},
+  BoldItalicFont={{Helvetica Bold Oblique}}
 ]
-\setsansfont{{Arial}}[Scale=0.92]
-\setmonofont{{Arial}}[Scale=0.92]
+\setsansfont{{Helvetica}}[Scale=0.92]
+\setmonofont{{Menlo}}[Scale=0.80]
 
 \linespread{{1.08}}
 \setlength{{\parindent}}{{0pt}}
 \setlength{{\parskip}}{{4pt}}
+\setlength{{\emergencystretch}}{{3em}}
 \definecolor{{RuleGray}}{{HTML}}{{BDBDBD}}
 \color{{black}}
 
@@ -559,10 +611,11 @@ Repository and raw datasets: \url{{https://github.com/koppikarp/c5mtase-plus1-ov
 \begin{{itemize}}
   \item \textbf{{Supplementary Figure S1:}} Full uncollapsed IQ-TREE 2 maximum-likelihood phylogenies of Frame-0 C5-MTases (Tree 1, $n=97$ taxa, \texttt{{Q.pfam+R6}}) and the CSLSDILE/KYFLS domain (Tree 2, $n=67$ taxa, \texttt{{VT+G4}}).
   \item \textbf{{Supplementary Table S1:}} Complete census of all 45 verified GTDB R232 loci across 13 prokaryotic phyla.
-  \item \textbf{{Supplementary Table S2:}} Complete census of all 39 INPHARED bacteriophage C5-MTase +1 loci and dereplicated prevalence.
+  \item \textbf{{Supplementary Table S2:}} Complete census of all 39 INPHARED bacteriophage C5-MTase +1 loci, Motif IV denominators, and dereplicated prevalence.
   \item \textbf{{Supplementary Table S3:}} UniRef100/UniProtKB database erasure audit ($n=33$) and DNA-level reading-frame audit of UniProt TPCQ entries ($n=6$).
-  \item \textbf{{Supplementary Table S4:}} Complete summary of evolutionary selection, stop-purging, IQ-TREE 2 phylogenetic support, AU topology tests, Mantel congruence, and sensitivity checks.
-  \item \textbf{{Supplementary Table S5:}} Per-model AlphaFold 3 benchmark across all 30 diffusion models (6 complexes $\times$ 5 models).
+  \item \textbf{{Supplementary Table S4:}} Complete summary of 4D conservation, IQ-TREE 2 clade support, AU topology tests (S4b), and five-frame stop-codon purging (S4c).
+  \item \textbf{{Supplementary Table S5:}} Per-model AlphaFold 3 benchmark across all 30 diffusion models (S5a) and structural superposition / active-site / DNA proximity audit (S5b).
+  \item \textbf{{Supplementary Note S1:}} Extended technical audits, viral coordinates, locked third-base coordinates, phylogenetic taxon composition, and rigid-core superposition windows.
 \end{{itemize}}
 
 \newpage
@@ -615,7 +668,7 @@ Repository and raw datasets: \url{{https://github.com/koppikarp/c5mtase-plus1-ov
 
 \newpage
 \section*{{Supplementary Table S3: Database Erasure Audit and DNA-Level Verification}}
-\noindent{{\footnotesize\textbf{{Table S3a.}} All 33 audited non-UniParc UniProtKB matches among top MMseqs2 UniRef100 hits (query: \spname{{Aneurinibacillales}} +1 polypeptide, GCA\_002355375.1): 29/33 (87.9\%) marked deleted/obsolete; 4/33 active, all with 0 Pfam and 0 InterPro hits.\par}}
+\noindent{{\footnotesize\textbf{{Table S3a.}} All 33 audited non-UniParc UniProtKB matches among top MMseqs2 UniRef100 hits (query: \spname{{Aneurinibacillales}} +1 polypeptide, GCA\_002355375.1; selection criteria: all UniProtKB hits with $\ge 49\%$ query coverage plus top $E < 2.5 \times 10^{{-10}}$ matches): 29/33 (87.9\%) marked deleted/obsolete; 4/33 active, all with 0 Pfam and 0 InterPro hits.\par}}
 \vspace{{3pt}}
 {{\scriptsize\setlength{{\tabcolsep}}{{3.5pt}}\renewcommand{{\arraystretch}}{{1.08}}
 \begin{{longtable}}{{@{{}}rlllrrll@{{}}}}
@@ -652,8 +705,8 @@ Repository and raw datasets: \url{{https://github.com/koppikarp/c5mtase-plus1-ov
 \section*{{Supplementary Table S4: Evolutionary Selection, Phylogenetic Support, and AU Topology Tests}}
 \noindent{{\footnotesize\textbf{{Table S4a.}} Summary of 4D synonymous conservation, 5-frame stop purging, IQ-TREE 2 clade support (1,000 SH-aLRT / 1,000 UFBoot2 with \texttt{{-bnni}}), Mantel congruence, and drop-long-branch sensitivity checks.\par}}
 \vspace{{3pt}}
-{{\scriptsize\setlength{{\tabcolsep}}{{3.5pt}}\renewcommand{{\arraystretch}}{{1.12}}
-\begin{{longtable}}{{@{{}}p{{0.31\textwidth}}p{{0.25\textwidth}}p{{0.24\textwidth}}p{{0.15\textwidth}}@{{}}}}
+{{\scriptsize\setlength{{\tabcolsep}}{{3.2pt}}\renewcommand{{\arraystretch}}{{1.10}}
+\begin{{longtable}}{{@{{}}>{{\raggedright\arraybackslash}}p{{0.30\textwidth}}>{{\raggedright\arraybackslash}}p{{0.24\textwidth}}>{{\raggedright\arraybackslash}}p{{0.24\textwidth}}>{{\raggedright\arraybackslash}}p{{0.18\textwidth}}@{{}}}}
 \toprule
 \textbf{{Analysis / Cohort}} & \textbf{{Statistical Test / Model}} & \textbf{{Observed Effect}} & \textbf{{$P$-value / Check}} \\
 \midrule
@@ -684,8 +737,23 @@ Repository and raw datasets: \url{{https://github.com/koppikarp/c5mtase-plus1-ov
 }}
 
 \newpage
-\section*{{Supplementary Table S5: Per-Model AlphaFold 3 Benchmark Across All 30 Diffusion Models}}
-\noindent{{\footnotesize All six two-chain complexes (five diffusion models each, seed 42; 0/30 steric clashes) evaluated programmatically against \textit{{cis}} \texttt{{AF-A0A6N9NLZ4-F1}} (Motif IX R290--Y411 = 4.02\,\AA) and rigid-core superposed M.HhaI--DNA (PDB 1MHT; 0.84\,\AA\ core RMSD).\par}}
+\noindent{{\footnotesize\textbf{{Table S4c.}} Complete five-frame stop-codon audit across all 30 unique canonical-PCQ intact Arch 1 genomes in GTDB R232 ($[-25..+110\text{{ aa}}]$, no GC or stop-count filter; median all-codon whole-gene GC3 = {st['whole_all_codon_gc3_median']:.3f}; zero internal Frame-0 \texttt{{TGA}} codons). Null expectation uses 1,000 within-gene flanking-codon synonymous replicates outside $[-35..+125\text{{ aa}}]$. Frame $-0$ decomposition: $+1$-shadowing \texttt{{TTA}}/\texttt{{CTA}} mean 1.20 vs.\ 3.24 expected (1-sided $P = 9.12 \times 10^{{-6}}$); non-shadowing \texttt{{TCA}} mean 1.20 vs.\ 1.19 expected (2-sided $P = 0.973$).\par}}
+\vspace{{3pt}}
+{{\scriptsize\setlength{{\tabcolsep}}{{3.5pt}}\renewcommand{{\arraystretch}}{{1.10}}
+\begin{{longtable}}{{@{{}}lccccl@{{}}}}
+\toprule
+\textbf{{Reading Frame}} & \textbf{{Obs. Med. (Mean)}} & \textbf{{Null Med. (Mean)}} & \textbf{{Depleted}} & \textbf{{vs.\ Null $P$ (1s / 2s)}} & \textbf{{Within-Gene +1 $<$ Frame (1s / 2s)}} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+{t4c_lines}
+\end{{longtable}}
+}}
+
+\newpage
+\section*{{Supplementary Table S5: AlphaFold 3 Benchmark and Structural Superposition Audit}}
+\noindent{{\footnotesize\textbf{{Table S5a.}} Per-model metrics across all six two-chain complexes (five diffusion models each, seed 42; 0/30 steric clashes) evaluated programmatically against \textit{{cis}} \texttt{{AF-A0A6N9NLZ4-F1}} (Motif IX R290--Y411 = 4.02\,\AA) and rigid-core superposed M.HhaI--DNA (PDB 1MHT; 0.84\,\AA\ core RMSD).\par}}
 \vspace{{3pt}}
 {{\scriptsize\setlength{{\tabcolsep}}{{3.5pt}}\renewcommand{{\arraystretch}}{{1.08}}
 \begin{{longtable}}{{@{{}}lrrrrrrrrrr@{{}}}}
@@ -702,6 +770,36 @@ Repository and raw datasets: \url{{https://github.com/koppikarp/c5mtase-plus1-ov
 {t5_lines}
 \end{{longtable}}
 }}
+
+\vspace{{8pt}}
+\noindent{{\footnotesize\textbf{{Table S5b.}} Homologous Motif IX R1--aromatic residue pairs, rigid-core alignment RMSD, internal CSLSDILE/KYFLS fold RMSD, and 5-model mean closest distances (\AA) to the Motif IV catalytic cysteine (equivalent to Cys81 in 1MHT), SAH cofactor, and superimposed apo-docked 1MHT DNA. In \textit{{cis}} \texttt{{AF-A0A6N9NLZ4-F1}}, the C-terminal core (residues 389--442) makes {cis['ca_contacts_8A_core']} C$\alpha$ ($<8$\,\AA) and {cis['heavy_contacts_4_5A_core']} heavy-atom ($<4.5$\,\AA) contacts with the MTase domain (residues 1--365), while the full C-terminal extension (residues 366--485) makes {cis['ca_contacts_8A_full']} C$\alpha$ and {cis['heavy_contacts_4_5A_full']} heavy-atom contacts (minimum inter-domain PAE 1.0\,\AA).\par}}
+\vspace{{3pt}}
+{{\scriptsize\setlength{{\tabcolsep}}{{3.4pt}}\renewcommand{{\arraystretch}}{{1.10}}
+\begin{{longtable}}{{@{{}}llrrrrr@{{}}}}
+\toprule
+\textbf{{Complex}} & \textbf{{R1--Aromatic Pair}} & \textbf{{Chain A RMSD}} & \textbf{{Fold RMSD}} & \textbf{{to Cat. Cys (\AA)}} & \textbf{{to SAH (\AA)}} & \textbf{{to DNA C$\alpha$ / Heavy (\AA)}} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+{t5b_lines}
+\end{{longtable}}
+}}
+
+\newpage
+\section*{{Supplementary Note S1: Extended Technical Audits and Parameters}}
+
+\textbf{{1. Viral reference sequences and phage P1 \gene{{dmt}} genomic coordinates.}}
+In temperate \spname{{Streptococcus pneumoniae}} bacteriophage MM1 (GenBank \texttt{{AJ302074}}, \gene{{orf13}}/\gene{{orf14}}), the Frame-0 methyltransferase is a continuous 385-aa Arch 1 polypeptide carrying canonical Motif IX (\texttt{{RKLTPRECWRLQ}}) and Motif X intact in Frame 0. In \spname{{Escherichia}} bacteriophage P1 (GenBank \texttt{{AF234172}}: 66,412--68,676, + strand; Swiss-Prot \texttt{{DAM\_BPP1}} / \texttt{{Q71TL0}}), the 754-aa \gene{{dmt}} gene encodes an N-terminal C5-MTase (residues 1--473; active-site Cys78, Motif IX R385) fused to a C-terminal Dam N6-adenine methyltransferase (residues 485--754). Its embedded 163-codon stop-free +1 ORF spans \texttt{{AF234172}} nucleotides 66,710--67,201 (\gene{{dmt}} nucleotides 299--790; core motif \texttt{{CLLSQVLE...QRYFLS}}) and carries two internal in-frame \texttt{{ATG}} codons preceded by canonical \texttt{{GGAG}} Shine--Dalgarno motifs: one at \texttt{{AF234172}} nt 66,728 (7-nt spacer; 157-aa product) and one at nt 67,007 (8-nt spacer; 64-aa microprotein core).
+
+\textbf{{2. Locked third-base positions in low-GC Arch 1 FPCQ loci.}}
+Across all 10 strictly low-GC ($\text{{GC3}} \le 0.38$) homology-verified Arch 1 FPCQ loci spanning bacteria and DPANN archaea (\texttt{{GCA\_017608045.1}}, \texttt{{GCA\_022072025.1}}, \texttt{{GCA\_005848555.1}}, \texttt{{GCA\_016699755.1}}, \texttt{{GCA\_900086705.1}}, \texttt{{GCA\_002355375.1}}, \texttt{{GCA\_033880585.1}}, \texttt{{GCA\_963663305.1}}, \texttt{{GCA\_016699515.1}}, \texttt{{GCA\_000620305.1}}), six positions within the L-S-D-I-L-E block and the lysine of KYFLS---positions $+89$, $+91$, $+92$, $+93$, $+94$, and $+100$ relative to Motif IV PCQ---show 100\% (10/10) Frame-0 third-base identity despite amino-acid turnover in Frame 0.
+
+\textbf{{3. Phylogenetic dataset composition and likelihood summary.}}
+Tree 1 (Frame-0 catalytic core, Motifs I--VIII; 185 trimmed MAFFT L-INS-i columns; IQ-TREE 2 \texttt{{Q.pfam+R6}}, $\ln L = -22,815.88$) comprises 97 unique taxa: 29 Arch 1 FPCQ, 17 Arch 1 TPCQ (including phage P1 \gene{{dmt}} \texttt{{AF234172}} without Swiss-Prot duplication and all four DNA-verified UniProt bacterial TPCQ entries in Table~S3b), 9 Arch 1 SPCQ/SPCT, 1 \spname{{Bacillota}} SPCQ split-TRD/IX/X taxon (\texttt{{GCA\_035934735.1}} / \texttt{{SplitTRD\_SPCQ\_Baci\_34735}}), 3 canonical Arch 2, 7 Arch 3, 28 +1-less bacterial/phage/archaeal controls, 1 archaeal control (\texttt{{M.MthTI}}), and 2 eukaryotic outgroups (human \texttt{{DNMT1}} \texttt{{P26358}} and \texttt{{TRDMT1}} \texttt{{O14717}}). The 96-taxon sensitivity tree excluding long-branch taxon \texttt{{A1\_SPCT\_Baci\_10645}} (bl = 3.46) converged at $\ln L = -22,351.72$ under \texttt{{Q.pfam+R6}}. Tree 2 (CSLSDILE/KYFLS domain; 77 trimmed columns; \texttt{{VT+G4}}, $\ln L = -7,228.84$) comprises 67 taxa sharing 66 identical taxa with Tree 1 plus the non-shared \spname{{Paenibacillus}} Arch 2 $\beta$ subunit \texttt{{A0A1I2CIH5}} (bl = 2.16).
+
+\textbf{{4. Rigid-core Kabsch superposition and homologous-register docking windows.}}
+All 3D comparisons against \textit{{cis}} \texttt{{AF-A0A6N9NLZ4-F1}} and M.HhaI--DNA--SAH (\texttt{{1MHT}}) superimposed Chain A via Kabsch SVD strictly over rigid Rossmann-core anchors: Motif IV $[-4..+1]$ (explicitly excluding the mobile base-flipping loop M4$[+2..+8]$, which shifts $\sim 27$\,\AA\ upon DNA binding), Motif VI $[-3..+6]$, Motif VIII $[-3..+8]$, Motif IX $[0..+9]$ where matching consensus, and Motif X $[-1..+6]$ (46 C$\alpha$ atoms; 1MHT-to-A0A6N9NLZ4 core RMSD = 0.84\,\AA). Unaligned \textit{{trans}}-versus-\textit{{cis}} COM distances and backbone docking RMSDs were computed in homologous register across both the $[-6..+7]$ [C/G]SLSDILE block anchored at \texttt{{G395}} and the KYFLS/KFYLS C-terminal block anchored at \texttt{{K409}} to accommodate the 5- versus 6-aa inter-motif linker.
 
 \end{{document}}
 """

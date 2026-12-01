@@ -29,18 +29,18 @@ def draw(fig):
         ec = PAL["plus1"] if is_wobble else PAL["ink"]
         lw = 1.05 if is_wobble else 0.65
         _box(ax, bx, 3.85, bw, 0.78, fc=fc, ec=ec, lw=lw, r=0.08, zorder=3)
-        ax.text(bx + bw / 2, 4.24, b, ha="center", va="center",
-                fontsize=7.2, fontweight="bold", color=PAL["plus1"] if is_wobble else PAL["ink"], zorder=4)
+        ax.text(bx + bw / 2, 4.24, b, ha="center", va="center", family="monospace",
+                fontsize=7.2, fontweight="bold", color=PAL["ink"], zorder=4)
 
     # Frame 0 brackets above
     for k, (lbl, is4d) in enumerate([("Ala (4D)", True), ("Ser", False), ("Gly (4D)", True)]):
         lx = x0 + (k * 3) * (bw + 0.04)
         rx = lx + 3 * bw + 2 * 0.04
         ax.plot([lx + 0.06, lx + 0.06, rx - 0.06, rx - 0.06], [4.72, 4.92, 4.92, 4.72],
-                lw=0.85, color=PAL["frame0"])
+                lw=0.85, color=PAL["arch3"])
         ax.text((lx + rx) / 2, 5.22, lbl, ha="center", va="center",
-                fontsize=6.0, fontweight="bold" if is4d else "normal", color=PAL["frame0"])
-    ax.text(0.12, 5.05, "F0", ha="left", va="center", fontsize=6.5, fontweight="bold", color=PAL["frame0"])
+                fontsize=6.0, fontweight="bold" if is4d else "normal", color=PAL["ink"])
+    ax.text(0.12, 5.05, "F0", ha="left", va="center", fontsize=6.5, fontweight="bold", color=PAL["ink"])
 
     # Frame +1 brackets below (CTA = Leu, GCG = Ala)
     for k, lbl in enumerate(["+1 Leu (pos 2 = F0 4D)", "+1 Ala"]):
@@ -49,16 +49,16 @@ def draw(fig):
         ax.plot([lx + 0.06, lx + 0.06, rx - 0.06, rx - 0.06], [3.76, 3.55, 3.55, 3.76],
                 lw=0.85, color=PAL["plus1"])
         ax.text((lx + rx) / 2, 3.24, lbl, ha="center", va="center",
-                fontsize=5.8, fontweight="bold", color=PAL["plus1"])
-    ax.text(0.12, 3.45, "+1", ha="left", va="center", fontsize=6.5, fontweight="bold", color=PAL["plus1"])
+                fontsize=5.8, fontweight="bold", color=PAL["ink"])
+    ax.text(0.12, 3.45, "+1", ha="left", va="center", fontsize=6.5, fontweight="bold", color=PAL["ink"])
 
-    # Two concise contrast boxes at bottom (clean white background, crisp borders)
-    _box(ax, 0.25, 0.25, 4.55, 2.35, fc="white", ec=PAL["plus1"], lw=0.9, r=0.16)
-    ax.text(2.52, 2.22, "Inside +1 gene", ha="center", va="center", fontsize=6.3, fontweight="bold", color=PAL["plus1"])
+    # Two concise contrast boxes at bottom (clean white background, crisp black borders)
+    _box(ax, 0.25, 0.25, 4.55, 2.35, fc="white", ec=PAL["ink"], lw=0.85, r=0.16)
+    ax.text(2.52, 2.22, "Inside +1 gene", ha="center", va="center", fontsize=6.3, fontweight="bold", color=PAL["ink"])
     ax.text(2.52, 1.25, "F0 3rd base = +1 2nd base\n(missense in +1)\n4D bases locked across\nphyla; stops purged",
             ha="center", va="center", fontsize=5.8, color=PAL["ink"], linespacing=1.35)
 
     _box(ax, 5.20, 0.25, 4.55, 2.35, fc="white", ec=PAL["ink"], lw=0.85, r=0.16)
     ax.text(7.48, 2.22, "Outside +1 / controls", ha="center", va="center", fontsize=6.3, fontweight="bold", color=PAL["ink"])
-    ax.text(7.48, 1.25, "F0 3rd base freely drifts\n(neutral baseline)\nExcess 4D ≈ 0;\n~5–7 stops in +1 frame",
+    ax.text(7.48, 1.25, "F0 3rd base freely drifts\n(neutral baseline)\nExcess 4D $\\approx 0$;\n5–7 stops in +1 frame",
             ha="center", va="center", fontsize=5.8, color=PAL["ink"], linespacing=1.35)

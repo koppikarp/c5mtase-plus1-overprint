@@ -84,5 +84,5 @@ def draw_phages(fig):
     ax.set_ylim(0, 106)
     ax.set_title(f"INPHARED phages ({inph['n_phages']:,})", fontsize=6.7, fontweight="bold", pad=5)
     ax.text(0.97, 0.90, f"{n_intact}/{n_ov} intact IX–X\n({n_interr} split; 0 Arch 2/3)", transform=ax.transAxes,
-            ha="right", va="top", fontsize=5.3, color=PAL["plus1"],
-            bbox=dict(boxstyle="round,pad=0.25", fc=PAL["plus1_lt"], ec="none"))
+            ha="right", va="top", fontsize=5.3, color=PAL["ink"],
+            bbox=dict(boxstyle="round,pad=0.25", fc="white", ec=PAL["ink"], lw=0.6))

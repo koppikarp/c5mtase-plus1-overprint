@@ -37,14 +37,14 @@ def draw(fig):
                 ha="center", va="bottom", fontsize=5.6, fontweight="bold",
                 color=PAL["ink"] if m < 5 else PAL["muted"])
 
-    ax.text(2.5, 9.2, "Conserved 3.7–4.0 Å lock\n(trans → intra-β → cis)", ha="center", va="center",
-            fontsize=5.8, fontweight="bold", color=PAL["motif9"],
-            bbox=dict(boxstyle="round,pad=0.25", fc="white", ec=PAL["motif9"], lw=0.65))
+    ax.text(2.5, 9.2, "Conserved 3.7–4.0 Å lock\n(trans $\\rightarrow$ intra-$\\beta$ $\\rightarrow$ cis)", ha="center", va="center",
+            fontsize=5.8, fontweight="bold", color=PAL["ink"],
+            bbox=dict(boxstyle="round,pad=0.25", fc="white", ec=PAL["motif9"], lw=0.75))
     ax.annotate("", xy=(2.5, 4.4), xytext=(2.5, 7.2),
                 arrowprops=dict(arrowstyle="-|>", color=PAL["motif9"], lw=0.75, mutation_scale=7))
 
     ax.set_xticks(x)
     ax.set_xticklabels([e[0] for e in entries], fontsize=5.6)
     ax.set_ylim(0, 46)
-    ax.set_ylabel("Motif IX R1 ↔ KYFLS F/Y Cα dist. (Å)", fontsize=6.3)
+    ax.set_ylabel("Motif IX R1 $\\leftrightarrow$ KYFLS F/Y C$\\alpha$ dist. (Å)", fontsize=6.3)
     ax.set_title("Conserved 3D lock across architectures", fontsize=6.6, fontweight="bold", pad=5)

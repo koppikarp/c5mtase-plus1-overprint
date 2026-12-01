@@ -30,7 +30,7 @@ def _landmarks(chain_d):
     return lm
 
 
-def _build_dna_primitives(P_c, P_d, zmin, zmax, backbone_col="#7C736B", rung_col="#A89F96"):
+def _build_dna_primitives(P_c, P_d, zmin, zmax, backbone_col="#8B959E", rung_col="#AEB8C0"):
     """Build depth-sorted py2Dmol-style flat-shaded ribbons for DNA phosphate strands + base-pair rungs."""
     prims = []
     zspan = max(1e-3, zmax - zmin)
@@ -150,13 +150,13 @@ def draw(fig):
     P_dC = proj_arr(dna_C)
     P_dD = proj_arr(dna_D)
 
-    # Color function for full Phage P1 C5-MTase (Chain A: soft slate background, bold Motif VIII & IX)
+    # Color function for full Phage P1 C5-MTase (Chain A: soft light-blue background, bold Motif VIII & IX)
     def p1A_col(r):
         if 384 <= r <= 398:
             return PAL["motif9"]
         if 201 <= r <= 215:
             return PAL["frame0"]
-        return "#C7D6E7"
+        return "#B8D6EA"
 
     # Build py2Dmol flat-shaded Richardson cartoon primitives
     prims = []
@@ -178,22 +178,22 @@ def draw(fig):
             strand_w=1.14 if is_hi else 0.96,
             loop_w=0.44 if is_hi else 0.34,
             alpha=0.98 if is_hi else 0.62,
-            outline="#1C1C1C" if is_hi else "#788DA8",
+            outline="#1C1C1C" if is_hi else "#5698C4",
             outline_lw=0.48 if is_hi else 0.28,
             subdiv=4 if is_hi else 3,
             fog=0.18 if is_hi else 0.42,
             style="ribbon",
         ))
 
-    # Cis A0A6N9NLZ4 CSLSDILE/KYFLS domain overlay (petrol teal flat-shaded cartoon)
+    # Cis A0A6N9NLZ4 CSLSDILE/KYFLS domain overlay (Okabe-Ito blue flat-shaded cartoon)
     prims.extend(build_cartoon_primitives(
         a0_ch, cis_res, proj_a0, lambda r: PAL["arch3"],
         helix_w=1.02, strand_w=0.98, loop_w=0.38,
-        alpha=0.76, outline="#134E5C", outline_lw=0.36,
+        alpha=0.76, outline="#00456B", outline_lw=0.36,
         subdiv=4, fog=0.18, style="ribbon",
     ))
 
-    # Trans Phage P1 64-aa +1 microprotein (bold matte terracotta hero cartoon)
+    # Trans Phage P1 64-aa +1 microprotein (Deep Red hero cartoon)
     prims.extend(build_cartoon_primitives(
         p1B, p1B_res, proj_p1, lambda r: PAL["plus1"],
         helix_w=1.26, strand_w=1.18, loop_w=0.46,
@@ -235,27 +235,27 @@ def draw(fig):
 
     bbox_kw = dict(fc="white", ec="none", pad=0.45, alpha=0.88)
 
-    # Clean sparse callouts anchored safely in the margins
+    # Clean sparse callouts anchored safely in the margins (pure black text)
     ax.annotate(
-        f"DNA duplex\n(1MHT, {p1_rec['dna_min_dist']:.1f} Å Cα)",
+        f"DNA duplex\n(1MHT, {p1_rec['dna_min_dist']:.1f} Å C$\\alpha$)",
         xy=(p_dna_lbl[0], p_dna_lbl[1]),
         xytext=(xmin + 1.5, ymax - 1.5),
-        fontsize=5.2, color=PAL["dna"], fontweight="bold", ha="left", va="top",
+        fontsize=5.2, color=PAL["ink"], fontweight="bold", ha="left", va="top",
         bbox=bbox_kw,
-        arrowprops=dict(arrowstyle="-", color=PAL["dna"], lw=0.6, shrinkB=2),
+        arrowprops=dict(arrowstyle="-", color=PAL["dna"], lw=0.65, shrinkB=2),
         zorder=11,
     )
     ax.annotate(
         f"Cys78\n(Motif IV, {p1_rec['cys_min_dist_ca_mean']:.0f} Å)",
         xy=(p_cys[0], p_cys[1]),
         xytext=(xmin + 1.5, ymin + 5.0),
-        fontsize=5.2, color=PAL["motif4"], fontweight="bold", ha="left", va="bottom",
+        fontsize=5.2, color=PAL["ink"], fontweight="bold", ha="left", va="bottom",
         bbox=bbox_kw,
-        arrowprops=dict(arrowstyle="-", color=PAL["motif4"], lw=0.6, shrinkB=3),
+        arrowprops=dict(arrowstyle="-", color=PAL["motif4"], lw=0.7, shrinkB=3),
         zorder=11,
     )
     ax.annotate(
-        f"Motif IX R385\n↔ F30 ({p1_rec['r1_kyf_mean']:.2f} Å)",
+        f"Motif IX R385\n$\\leftrightarrow$ F30 ({p1_rec['r1_kyf_mean']:.2f} Å)",
         xy=(0.5 * (p_r385[0] + p_f30[0]), 0.5 * (p_r385[1] + p_f30[1])),
         xytext=(xmax - 1.5, ymax - 1.5),
         fontsize=5.3, color=PAL["ink"], fontweight="bold", ha="right", va="top",
@@ -267,14 +267,14 @@ def draw(fig):
         f"Trans +1 (P1)\n+ cis Arch 3\n(COM {p1_rec['com_dist_vs_cis']:.2f} Å)",
         xy=(p_p1b_lbl[0], p_p1b_lbl[1]),
         xytext=(xmax - 1.5, ymin + 5.0),
-        fontsize=5.2, color=PAL["plus1"], fontweight="bold", ha="right", va="bottom",
+        fontsize=5.2, color=PAL["ink"], fontweight="bold", ha="right", va="bottom",
         bbox=bbox_kw,
-        arrowprops=dict(arrowstyle="-", color=PAL["plus1"], lw=0.6, shrinkB=2),
+        arrowprops=dict(arrowstyle="-", color=PAL["plus1"], lw=0.7, shrinkB=2),
         zorder=11,
     )
 
-    # Compact legend matching TMEM168 Fig. 1b aesthetic
-    ax.plot([], [], color="#A6BDD8", lw=2.6, label="P1 C5-MTase (1–473)")
+    # Compact legend matching Okabe-Ito + Deep Red palette
+    ax.plot([], [], color="#B8D6EA", lw=2.6, label="P1 C5-MTase (1–473)")
     ax.plot([], [], color=PAL["motif9"], lw=2.6, label="Motif IX")
     ax.plot([], [], color=PAL["plus1"], lw=2.6, label="Trans +1 (64 aa)")
     ax.plot([], [], color=PAL["arch3"], lw=2.4, label="Cis Arch 3")
