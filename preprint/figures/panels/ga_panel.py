@@ -27,7 +27,7 @@ def draw(fig):
     # LEFT CARD: Ancestral intact dual-coding (Arch 1)
     ax.text(4.02, 7.12, "Ancestral intact dual-coding (Arch 1)", ha="center", va="center",
             fontsize=8.0, fontweight="bold", color=PAL["ink"])
-    ax.text(4.02, 6.68, "13 prokaryotic phyla (Bacteria, Archaea) + 17% of phage C5-MTases",
+    ax.text(4.02, 6.68, "11 prokaryotic phyla (Bacteria, Archaea) + 17% of phage C5-MTases",
             ha="center", va="center", fontsize=6.1, color=PAL["muted"])
 
     # Frame 0 gene bar
