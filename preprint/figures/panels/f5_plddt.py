@@ -31,7 +31,7 @@ def draw(fig):
     ax.text(-16, 104, "P1 64aa\nSD+ATG", ha="right", va="top", fontsize=5.4, fontweight="bold", color=PAL["ink"])
     ax.text(10, 104, "CSLSDILE..KYFLS", ha="center", va="top", fontsize=5.4, fontweight="bold", color=PAL["ink"])
     ax.text(-112, 71.5, "pLDDT 70", ha="left", va="bottom", fontsize=5.2, color=PAL["ink"])
-    ax.text(-94, 86, "Low-pLDDT N-term\n($\\Delta$N41–46 in M.EcoHK31I)", ha="left", va="center",
+    ax.text(-94, 86, "Low-pLDDT N-term\n($\\Delta$N41/42 in M.EcoHK31I)", ha="left", va="center",
             fontsize=5.2, style="italic", color=PAL["ink"],
             bbox=dict(fc="white", ec="none", alpha=0.85, pad=0.8))
 

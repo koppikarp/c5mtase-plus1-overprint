@@ -76,11 +76,13 @@ Repository and raw datasets: \url{https://github.com/koppikarp/c5mtase-plus1-ove
 \end{center}
 \vspace{2pt}
 \noindent\begin{minipage}{\textwidth}\footnotesize\raggedright
-\textbf{Supplementary Figure S1. Full uncollapsed IQ-TREE 2 maximum-likelihood phylogenies supporting Figure 3.} \textbf{a}, Complete DNMT1/TRDMT1-rooted \texttt{Q.pfam+R6} ML phylogeny of the Frame-0 C5-MTase catalytic core (Tree 1; 97 unique non-redundant taxa, 185 MAFFT L-INS-i columns). The extreme long-branch taxon \texttt{A1\_SPCT\_Baci\_10645} (branch length 3.46) is truncated visually with a dashed branch and annotated with its true length; removing this taxon in sensitivity re-inference (96 taxa, \texttt{Q.pfam+R6}) yields Arch 3 monophyly SH-aLRT 98.7\% / UFBoot2 100\% and TPCQ+Arch 3 superclade SH-aLRT 99.1\% / UFBoot2 100\%. \textbf{b}, Complete harmonized \texttt{VT+G4} ML phylogeny of the CSLSDILE/KYFLS domain (Tree 2; 67 taxa, 77 trimmed columns), rooted on the Arch 3 clade for display (note that the single non-shared long-branch taxon \texttt{A2\_UP\_A0A1I2\_Paeni}, bl 2.16, clusters with Arch 3 via long-branch attraction in the 77-aa alignment; 8-taxon clade SH-aLRT 96.5\% / UFBoot2 90\%). Internal node labels report SH-aLRT / UFBoot2 (\texttt{-bnni}) support values where SH-aLRT $\ge 80\%$ or UFBoot2 $\ge 70\%$.
+\textbf{Supplementary Figure S1. Full uncollapsed IQ-TREE 2 maximum-likelihood phylogenies supporting Figure 3.} \textbf{A}, Complete DNMT1/TRDMT1-rooted \texttt{Q.pfam+R6} ML phylogeny of the Frame-0 C5-MTase catalytic core (Tree 1; 97 unique non-redundant taxa, 185 MAFFT L-INS-i columns). The extreme long-branch taxon \texttt{A1\_SPCT\_Baci\_10645} (branch length 3.46) is truncated visually with a dashed branch and annotated with its true length; removing this taxon in sensitivity re-inference (96 taxa, \texttt{Q.pfam+R6}) yields Arch 3 monophyly SH-aLRT 98.7\% / UFBoot2 100\% and TPCQ+Arch 3 superclade SH-aLRT 99.1\% / UFBoot2 100\%. \textbf{B}, Complete harmonized \texttt{VT+G4} ML phylogeny of the CSLSDILE/KYFLS domain (Tree 2; 67 taxa, 77 trimmed columns), rooted on the Arch 3 clade for display (note that the single non-shared long-branch taxon \texttt{A2\_UP\_A0A1I2\_Paeni}, bl 2.16, clusters with Arch 3 via long-branch attraction in the 77-aa alignment; 8-taxon clade SH-aLRT 96.5\% / UFBoot2 90\%). Internal node labels report SH-aLRT / UFBoot2 (\texttt{-bnni}) support values where SH-aLRT $\ge 80\%$ or UFBoot2 $\ge 70\%$.
 \end{minipage}
 
 \newpage
 \section*{Supplementary Table S1: Complete Census of All 45 Verified GTDB R232 Loci}
+\noindent{\footnotesize For the two \spname{Bacillota} \texttt{GCA\_035934735.1} Split TRD/IX/X paralogs, \textbf{+1 aa} reports the full continuous Frame +1 ORF length spanning CSLSDILE/KYFLS, TRD, Motif IX, and Motif X (476 and 477 aa) with the Frame-0 overlap length (120 aa) in parentheses.\par}
+\vspace{4pt}
 {\scriptsize\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.10}
 \begin{longtable}{@{}llllllllll@{}}
 \toprule
@@ -136,14 +138,14 @@ GCA\_963678395.1 & Bacteria & Bacillota & Acidaminococcales & TPCQ/fusion & Arch
 GCA\_023151185.1 & Bacteria & Bacteroidota & JABWAT01 & TPCQ/fusion & Arch 3 (C-term fusion) & 452 & In-frame & 48.2 & Frame 0 \\
 GCA\_001899385.1 & Bacteria & Cyanobacteriota & Caenarcaniphilales & TPCQ/fusion & Arch 3 (C-term fusion) & 472 & In-frame & 26.4 & Frame 0 \\
 GCA\_012224145.1 & Bacteria & Pseudomonadota & Francisellales & TPCQ/fusion & Arch 3 (C-term fusion) & 409 & In-frame & 32.5 & Frame 0 \\
-GCA\_035934735.1 & Bacteria & Bacillota & Tissierellales & SPCQ & Split TRD/IX/X & 223 & 120 & 30.5 & Frame +1 (TRD--X) \\
-GCA\_035934735.1 & Bacteria & Bacillota & Tissierellales & SPCQ & Split TRD/IX/X & 224 & 120 & 30.5 & Frame +1 (TRD--X) \\
+GCA\_035934735.1 & Bacteria & Bacillota & Tissierellales & SPCQ & Split TRD/IX/X & 223 & 476 (120 ovl.) & 30.5 & Frame +1 (TRD--X) \\
+GCA\_035934735.1 & Bacteria & Bacillota & Tissierellales & SPCQ & Split TRD/IX/X & 224 & 477 (120 ovl.) & 30.5 & Frame +1 (TRD--X) \\
 \end{longtable}
 }
 
 \newpage
 \section*{Supplementary Table S2: Complete Census of All 39 INPHARED Bacteriophage +1 Loci}
-\noindent{\footnotesize Motif IV denominator breakdown across all 230 INPHARED phage C5-MTases: FPCQ 32/117 (27.4\%), TPCQ 7/8 (87.5\%), SPCQ 0/16, and 89 other Motif IV variants (0/89: 29 YPCQ, 15 IPCQ, 10 VPCS, 10 FPCT, 2 SPCT, and 23 minor variants). Dereplicated phage prevalence (0 mixed clusters at all thresholds): $<95\%$ identity: 18/121 clusters (14.9\%); $<90\%$ identity: 15/109 clusters (13.8\%, TPCQ 5/6 [83.3\%], FPCQ 10/47 [21.3\%], SPCQ 0/10); $<80\%$ identity: 11/92 clusters (12.0\%, TPCQ 5/6 [83.3\%]).\par}
+\noindent{\footnotesize Motif IV denominator breakdown across all 230 INPHARED phage C5-MTases: FPCQ 32/117 (27.4\%), TPCQ 7/8 (87.5\%), SPCQ 0/16, and 89 other Motif IV variants (0/89: 29 YPCQ, 15 IPCQ, 10 VPCS, 10 FPCT, 2 SPCT, and 23 minor variants). Frame-0 Motif IX/X status: 35/39 sit inside continuous Motif-IX-intact Frame-0 ORFs, of which 34/35 also retain canonical Frame-0 Motif X (including the three C5-MTase--Dam two-domain fusions AF234172, KU760857, and OK499971, carrying canonical \texttt{GNSMA} Motif X at the C-terminus of their N-terminal C5-MTase domain), while DQ466086 retains canonical Motif IX (\texttt{RRLTPKECFRLQ}) but terminates 24 aa short of Motif X relative to close homologs HG531805 and JX145341; 4/39 terminate Frame 0 early before Motif IX--X. Dereplicated phage prevalence (0 mixed clusters at all thresholds): $<95\%$ identity: 18/121 clusters (14.9\%); $<90\%$ identity: 15/109 clusters (13.8\%, TPCQ 5/6 [83.3\%], FPCQ 10/47 [21.3\%], SPCQ 0/10); $<80\%$ identity: 11/92 clusters (12.0\%, TPCQ 5/6 [83.3\%]).\par}
 \vspace{4pt}
 {\scriptsize\setlength{\tabcolsep}{4.2pt}\renewcommand{\arraystretch}{1.10}
 \begin{longtable}{@{}lllllllll@{}}
@@ -158,7 +160,7 @@ GCA\_035934735.1 & Bacteria & Bacillota & Tissierellales & SPCQ & Split TRD/IX/X
 \bottomrule
 \endfoot
 AJ302074 & FPCQ & Arch 1 (intact) & 385 & 161 & Yes & Yes & 38.4 & 61.7 \\
-DQ466086 & FPCQ & Arch 1 (intact) & 333 & 154 & Yes & No & 28.7 & 42.9 \\
+DQ466086 & FPCQ & Arch 1 (intact) & 333 & 154 & Yes & No (C-trunc.) & 28.7 & 42.9 \\
 FJ965538 & FPCQ & Arch 1 (intact) & 319 & 143 & Yes & Yes & 38.0 & 60.8 \\
 HG531805 & FPCQ & Arch 1 (intact) & 357 & 154 & Yes & Yes & 28.4 & 42.9 \\
 JX100809 & FPCQ & Arch 1 (intact) & 352 & 154 & Div/Split & Yes & 66.1 & 34.5 \\
@@ -189,13 +191,13 @@ AY129338 & FPCQ & Arch 1 (interrupted) & 247 & 159 & Div/Split & No & 61.4 & 37.
 AY855346 & FPCQ & Arch 1 (interrupted) & 260 & 154 & Div/Split & No & 28.8 & 42.9 \\
 EU719189 & FPCQ & Arch 1 (interrupted) & 276 & 154 & Div/Split & No & 29.3 & 42.9 \\
 KY065492 & FPCQ & Arch 1 (interrupted) & 260 & 160 & Div/Split & No & 38.4 & 54.4 \\
-AF234172 & TPCQ & Arch 1 (intact) & 754 & 163 & Yes & No & 47.3 & 44.9 \\
+AF234172 & TPCQ & Arch 1 (intact) & 754 & 163 & Yes & Yes & 47.3 & 44.9 \\
 AY349011 & TPCQ & Arch 1 (intact) & 370 & 156 & Div/Split & Yes & 65.3 & 62.1 \\
-KU760857 & TPCQ & Arch 1 (intact) & 807 & 166 & Yes & No & 48.6 & 43.1 \\
+KU760857 & TPCQ & Arch 1 (intact) & 807 & 166 & Yes & Yes & 48.6 & 43.1 \\
 MH588546 & TPCQ & Arch 1 (intact) & 328 & 149 & Div/Split & Yes & 63.7 & 44.6 \\
 MH588547 & TPCQ & Arch 1 (intact) & 328 & 149 & Div/Split & Yes & 64.2 & 45.5 \\
 MN692199 & TPCQ & Arch 1 (intact) & 507 & 172 & Div/Split & Yes & 54.5 & 54.9 \\
-OK499971 & TPCQ & Arch 1 (intact) & 637 & 145 & Yes & No & 52.7 & 58.1 \\
+OK499971 & TPCQ & Arch 1 (intact) & 637 & 145 & Yes & Yes & 52.7 & 58.1 \\
 \end{longtable}
 }
 
@@ -314,7 +316,7 @@ Patristic congruence Arch 1 vs.\ Arch 3 cross-pairs ($n=385$) & Pearson $r$ / Sp
 }
 
 \vspace{6pt}
-\noindent{\footnotesize\textbf{Table S4b.} Approximately Unbiased (AU) topology tests on Tree 1 (97 taxa, \texttt{Q.pfam+R6}, 10,000 RELL resamplings in IQ-TREE 2) comparing the unconstrained ML tree against constrained alternative evolutionary hypotheses.\par}
+\noindent{\footnotesize\textbf{Table S4b.} Approximately Unbiased (AU) topology tests on Tree 1 (97 taxa, \texttt{Q.pfam+R6}, 10,000 RELL resamplings in IQ-TREE 2 \texttt{-z}) comparing the unconstrained ML tree against constrained alternative evolutionary hypotheses. Note that IQ-TREE 2 \texttt{-z} evaluates all candidate topologies jointly under a single shared set of \texttt{Q.pfam+R6} FreeRate parameters (yielding unconstrained $\ln L = -22,819.94$ versus $-22,815.88$ when FreeRate parameters are freely optimized on the unconstrained Tree 1 alone).\par}
 \vspace{3pt}
 {\scriptsize\setlength{\tabcolsep}{2.8pt}\renewcommand{\arraystretch}{1.12}
 \begin{longtable}{@{}lrrrrrrrr@{}}
@@ -325,7 +327,7 @@ Patristic congruence Arch 1 vs.\ Arch 3 cross-pairs ($n=385$) & Pearson $r$ / Sp
 \bottomrule
 \endfoot
 Unconstrained ML (Arch 1 ancestral; Arch 2 \& 3 derived) & -22819.94 & 0.00 & 0.9750 & 0.9850 & 1.0000 & 0.9750 & 0.9930 & \textbf{Supported} \\
-Arch 3 C-terminal fusions basal & -22873.14 & 53.20 & 0.0024 & 0.0042 & 0.0471 & 0.0025 & 0.0049 & \textbf{Rejected} \\
+Arch 3 C-terminal fusions basal & -22873.14 & 53.21 & 0.0024 & 0.0042 & 0.0471 & 0.0025 & 0.0049 & \textbf{Rejected} \\
 Arch 2 split-Motif-IX basal & -22861.05 & 41.11 & 0.0142 & 0.0154 & 0.1420 & 0.0145 & 0.0224 & \textbf{Rejected} \\
 Arch 2 + Arch 3 monophyletic & -22991.13 & 171.19 & 0.0000 & 0.0000 & 0.0000 & $7.43 \times 10^{-31}$ & $5.19 \times 10^{-89}$ & \textbf{Rejected} \\
 All +1/CSLSDILE taxa monophyletic & -22891.26 & 71.32 & 0.0082 & 0.0107 & 0.0277 & 0.0083 & 0.0132 & \textbf{Rejected} \\
@@ -431,7 +433,7 @@ In temperate \spname{Streptococcus pneumoniae} bacteriophage MM1 (GenBank \textt
 Across all 10 strictly low-GC ($\text{GC3} \le 0.38$) homology-verified Arch 1 FPCQ loci spanning bacteria and DPANN archaea (\texttt{GCA\_017608045.1}, \texttt{GCA\_022072025.1}, \texttt{GCA\_005848555.1}, \texttt{GCA\_016699755.1}, \texttt{GCA\_900086705.1}, \texttt{GCA\_002355375.1}, \texttt{GCA\_033880585.1}, \texttt{GCA\_963663305.1}, \texttt{GCA\_016699515.1}, \texttt{GCA\_000620305.1}), six positions within the L-S-D-I-L-E block and the lysine of KYFLS---positions $+89$, $+91$, $+92$, $+93$, $+94$, and $+100$ relative to Motif IV PCQ---show 100\% (10/10) Frame-0 third-base identity despite amino-acid turnover in Frame 0.
 
 \textbf{3. Phylogenetic dataset composition and likelihood summary.}
-Tree 1 (Frame-0 catalytic core, Motifs I--VIII; 185 trimmed MAFFT L-INS-i columns; IQ-TREE 2 \texttt{Q.pfam+R6}, $\ln L = -22,815.88$) comprises 97 unique taxa: 29 Arch 1 FPCQ, 17 Arch 1 TPCQ (including phage P1 \gene{dmt} \texttt{AF234172} without Swiss-Prot duplication and all four DNA-verified UniProt bacterial TPCQ entries in Table~S3b), 9 Arch 1 SPCQ/SPCT, 1 \spname{Bacillota} SPCQ split-TRD/IX/X taxon (\texttt{GCA\_035934735.1} / \texttt{SplitTRD\_SPCQ\_Baci\_34735}), 3 canonical Arch 2, 7 Arch 3, 28 +1-less bacterial/phage/archaeal controls, 1 archaeal control (\texttt{M.MthTI}), and 2 eukaryotic outgroups (human \texttt{DNMT1} \texttt{P26358} and \texttt{TRDMT1} \texttt{O14717}). The 96-taxon sensitivity tree excluding long-branch taxon \texttt{A1\_SPCT\_Baci\_10645} (bl = 3.46) converged at $\ln L = -22,351.72$ under \texttt{Q.pfam+R6}. Tree 2 (CSLSDILE/KYFLS domain; 77 trimmed columns; \texttt{VT+G4}, $\ln L = -7,228.84$) comprises 67 taxa sharing 66 identical taxa with Tree 1 plus the non-shared \spname{Paenibacillus} Arch 2 $\beta$ subunit \texttt{A0A1I2CIH5} (bl = 2.16).
+Tree 1 (Frame-0 catalytic core, Motifs I--VIII; 185 trimmed MAFFT L-INS-i columns; IQ-TREE 2 \texttt{Q.pfam+R6}, $\ln L = -22,815.88$) comprises 97 unique taxa: 29 Arch 1 FPCQ, 17 Arch 1 TPCQ (including phage P1 \gene{dmt} \texttt{AF234172} without Swiss-Prot duplication and all four DNA-verified UniProt bacterial TPCQ entries in Table~S3b), 9 Arch 1 SPCQ/SPCT, 1 \spname{Bacillota} SPCQ split-TRD/IX/X taxon (\texttt{GCA\_035934735.1} / \texttt{SplitTRD\_SPCQ\_Baci\_34735}), 3 canonical Arch 2, 7 Arch 3, 28 +1-less bacterial/phage/archaeal controls, 1 archaeal control (\texttt{M.MthTI}), and 2 eukaryotic outgroups (human \texttt{DNMT1} \texttt{P26358} and \texttt{TRDMT1} \texttt{O14717}). The 96-taxon sensitivity tree excluding long-branch taxon \texttt{A1\_SPCT\_Baci\_10645} (bl = 3.46) converged at $\ln L = -22,351.72$ under \texttt{Q.pfam+R6}. In the joint AU topology test (\texttt{-z}, Table~S4b), IQ-TREE 2 evaluates all five candidate topologies under a single shared set of \texttt{Q.pfam+R6} FreeRate parameters (yielding unconstrained $\ln L = -22,819.94$). Tree 2 (CSLSDILE/KYFLS domain; 77 trimmed columns; \texttt{VT+G4}, $\ln L = -7,228.84$) comprises 67 taxa sharing 66 identical taxa with Tree 1 plus the non-shared \spname{Paenibacillus} Arch 2 $\beta$ subunit \texttt{A0A1I2CIH5} (bl = 2.16).
 
 \textbf{4. Rigid-core Kabsch superposition and homologous-register docking windows.}
 All 3D comparisons against \textit{cis} \texttt{AF-A0A6N9NLZ4-F1} and M.HhaI--DNA--SAH (\texttt{1MHT}) superimposed Chain A via Kabsch SVD strictly over rigid Rossmann-core anchors: Motif IV $[-4..+1]$ (explicitly excluding the mobile base-flipping loop M4$[+2..+8]$, which shifts $\sim 27$\,\AA\ upon DNA binding), Motif VI $[-3..+6]$, Motif VIII $[-3..+8]$, Motif IX $[0..+9]$ where matching consensus, and Motif X $[-1..+6]$ (46 C$\alpha$ atoms; 1MHT-to-A0A6N9NLZ4 core RMSD = 0.84\,\AA). Unaligned \textit{trans}-versus-\textit{cis} COM distances and backbone docking RMSDs were computed in homologous register across both the $[-6..+7]$ [C/G]SLSDILE block anchored at \texttt{G395} and the KYFLS/KFYLS C-terminal block anchored at \texttt{K409} to accommodate the 5- versus 6-aa inter-motif linker.

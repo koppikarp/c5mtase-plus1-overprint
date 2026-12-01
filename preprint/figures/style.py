@@ -40,7 +40,7 @@ STYLE = Style.journal(
     font="Helvetica",
     size=7.0,
     linewidth=0.65,
-    labels=Labels.journal("nature"),
+    labels=Labels.journal("nature", case="upper"),
     palette=[
         PAL["frame0"],
         PAL["plus1"],

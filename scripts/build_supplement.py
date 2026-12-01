@@ -286,9 +286,9 @@ def build_supp_fig1():
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.0, 8.6), gridspec_kw={"width_ratios": [1.14, 1.0]})
     fig.subplots_adjust(left=0.02, right=0.99, top=0.935, bottom=0.05, wspace=0.06)
 
-    plot_tree(ax1, t1, "a   Frame-0 C5-MTase IQ-TREE 2 (Tree 1, n = 97, Q.pfam+R6)",
+    plot_tree(ax1, t1, "A   Frame-0 C5-MTase IQ-TREE 2 (Tree 1, n = 97, Q.pfam+R6)",
               max_x_pad=0.62, font_sz=3.9, cap_bl=2.2)
-    plot_tree(ax2, t2, "b   CSLSDILE/KYFLS IQ-TREE 2 (Tree 2, n = 67, VT+G4)",
+    plot_tree(ax2, t2, "B   CSLSDILE/KYFLS IQ-TREE 2 (Tree 2, n = 67, VT+G4)",
               max_x_pad=0.66, font_sz=4.1, cap_bl=1.8)
 
     # Shared top legend
@@ -370,10 +370,11 @@ def build_supplement_tex():
             m9_loc = "Frame +1 (TRD--X)"
         else:
             m9_loc = "Frame 0 (div.)"
+        p1_str = f"{r['p1_full_len']} ({r['p1_len']} ovl.)" if r.get("p1_full_len") else f"{r['p1_len']}"
         gtdb_rows.append((
             r["acc"], clean_tax(r["domain"]), clean_tax(r["phylum"]), clean_tax(r["order"]),
             r.get("motif4", "--"), arch_label(r["refined_arch"]),
-            f"{r['hlen']}", f"{r['p1_len']}", f"{r['gc']*100:.1f}",
+            f"{r['hlen']}", p1_str, f"{r['gc']*100:.1f}",
             m9_loc,
         ))
     for r in gtdb["other"]:
@@ -395,11 +396,17 @@ def build_supplement_tex():
     # Assemble all 39 phage loci
     phage_rows = []
     for r in phage["overprinted"]:
+        if r.get("h0_X"):
+            x_lbl = "Yes"
+        elif r["refined_arch"] == "Arch1_intact":
+            x_lbl = "No (C-trunc.)"
+        else:
+            x_lbl = "No"
         phage_rows.append((
             r["acc"], r.get("motif4", "--"), arch_label(r["refined_arch"]),
             f"{r['hlen']}", f"{r['p1_len']}",
             "Yes" if r.get("h0_IX") else "Div/Split",
-            "Yes" if r.get("h0_X") else "No",
+            x_lbl,
             f"{r['gc']*100:.1f}",
             f"{r.get('pid', 0):.1f}",
         ))
@@ -538,6 +545,9 @@ def build_supplement_tex():
     derep_note = (
         f"Motif IV denominator breakdown across all 230 INPHARED phage C5-MTases: "
         f"FPCQ 32/117 (27.4\\%), TPCQ 7/8 (87.5\\%), SPCQ 0/16, and 89 other Motif IV variants (0/89: 29 YPCQ, 15 IPCQ, 10 VPCS, 10 FPCT, 2 SPCT, and 23 minor variants). "
+        f"Frame-0 Motif IX/X status: 35/39 sit inside continuous Motif-IX-intact Frame-0 ORFs, of which 34/35 also retain canonical Frame-0 Motif X "
+        f"(including the three C5-MTase--Dam two-domain fusions AF234172, KU760857, and OK499971, carrying canonical \\texttt{{GNSMA}} Motif X at the C-terminus of their N-terminal C5-MTase domain), "
+        f"while DQ466086 retains canonical Motif IX (\\texttt{{RRLTPKECFRLQ}}) but terminates 24 aa short of Motif X relative to close homologs HG531805 and JX145341; 4/39 terminate Frame 0 early before Motif IX--X. "
         f"Dereplicated phage prevalence (0 mixed clusters at all thresholds): "
         f"$<95\\%$ identity: {derep['lt_95pct']['n_overprinted_clusters']}/{derep['lt_95pct']['n_clusters']} clusters "
         f"({derep['lt_95pct']['pct_overprinted']:.1f}\\%); "
@@ -625,11 +635,13 @@ Repository and raw datasets: \url{{https://github.com/koppikarp/c5mtase-plus1-ov
 \end{{center}}
 \vspace{{2pt}}
 \noindent\begin{{minipage}}{{\textwidth}}\footnotesize\raggedright
-\textbf{{Supplementary Figure S1. Full uncollapsed IQ-TREE 2 maximum-likelihood phylogenies supporting Figure 3.}} \textbf{{a}}, Complete DNMT1/TRDMT1-rooted \texttt{{Q.pfam+R6}} ML phylogeny of the Frame-0 C5-MTase catalytic core (Tree 1; 97 unique non-redundant taxa, 185 MAFFT L-INS-i columns). The extreme long-branch taxon \texttt{{A1\_SPCT\_Baci\_10645}} (branch length 3.46) is truncated visually with a dashed branch and annotated with its true length; removing this taxon in sensitivity re-inference (96 taxa, \texttt{{Q.pfam+R6}}) yields Arch 3 monophyly SH-aLRT 98.7\% / UFBoot2 100\% and TPCQ+Arch 3 superclade SH-aLRT 99.1\% / UFBoot2 100\%. \textbf{{b}}, Complete harmonized \texttt{{VT+G4}} ML phylogeny of the CSLSDILE/KYFLS domain (Tree 2; 67 taxa, 77 trimmed columns), rooted on the Arch 3 clade for display (note that the single non-shared long-branch taxon \texttt{{A2\_UP\_A0A1I2\_Paeni}}, bl 2.16, clusters with Arch 3 via long-branch attraction in the 77-aa alignment; 8-taxon clade SH-aLRT 96.5\% / UFBoot2 90\%). Internal node labels report SH-aLRT / UFBoot2 (\texttt{{-bnni}}) support values where SH-aLRT $\ge 80\%$ or UFBoot2 $\ge 70\%$.
+\textbf{{Supplementary Figure S1. Full uncollapsed IQ-TREE 2 maximum-likelihood phylogenies supporting Figure 3.}} \textbf{{A}}, Complete DNMT1/TRDMT1-rooted \texttt{{Q.pfam+R6}} ML phylogeny of the Frame-0 C5-MTase catalytic core (Tree 1; 97 unique non-redundant taxa, 185 MAFFT L-INS-i columns). The extreme long-branch taxon \texttt{{A1\_SPCT\_Baci\_10645}} (branch length 3.46) is truncated visually with a dashed branch and annotated with its true length; removing this taxon in sensitivity re-inference (96 taxa, \texttt{{Q.pfam+R6}}) yields Arch 3 monophyly SH-aLRT 98.7\% / UFBoot2 100\% and TPCQ+Arch 3 superclade SH-aLRT 99.1\% / UFBoot2 100\%. \textbf{{B}}, Complete harmonized \texttt{{VT+G4}} ML phylogeny of the CSLSDILE/KYFLS domain (Tree 2; 67 taxa, 77 trimmed columns), rooted on the Arch 3 clade for display (note that the single non-shared long-branch taxon \texttt{{A2\_UP\_A0A1I2\_Paeni}}, bl 2.16, clusters with Arch 3 via long-branch attraction in the 77-aa alignment; 8-taxon clade SH-aLRT 96.5\% / UFBoot2 90\%). Internal node labels report SH-aLRT / UFBoot2 (\texttt{{-bnni}}) support values where SH-aLRT $\ge 80\%$ or UFBoot2 $\ge 70\%$.
 \end{{minipage}}
 
 \newpage
 \section*{{Supplementary Table S1: Complete Census of All 45 Verified GTDB R232 Loci}}
+\noindent{{\footnotesize For the two \spname{{Bacillota}} \texttt{{GCA\_035934735.1}} Split TRD/IX/X paralogs, \textbf{{+1 aa}} reports the full continuous Frame +1 ORF length spanning CSLSDILE/KYFLS, TRD, Motif IX, and Motif X (476 and 477 aa) with the Frame-0 overlap length (120 aa) in parentheses.\par}}
+\vspace{{4pt}}
 {{\scriptsize\setlength{{\tabcolsep}}{{3.2pt}}\renewcommand{{\arraystretch}}{{1.10}}
 \begin{{longtable}}{{@{{}}llllllllll@{{}}}}
 \toprule
@@ -722,7 +734,7 @@ Repository and raw datasets: \url{{https://github.com/koppikarp/c5mtase-plus1-ov
 }}
 
 \vspace{{6pt}}
-\noindent{{\footnotesize\textbf{{Table S4b.}} Approximately Unbiased (AU) topology tests on Tree 1 (97 taxa, \texttt{{Q.pfam+R6}}, 10,000 RELL resamplings in IQ-TREE 2) comparing the unconstrained ML tree against constrained alternative evolutionary hypotheses.\par}}
+\noindent{{\footnotesize\textbf{{Table S4b.}} Approximately Unbiased (AU) topology tests on Tree 1 (97 taxa, \texttt{{Q.pfam+R6}}, 10,000 RELL resamplings in IQ-TREE 2 \texttt{{-z}}) comparing the unconstrained ML tree against constrained alternative evolutionary hypotheses. Note that IQ-TREE 2 \texttt{{-z}} evaluates all candidate topologies jointly under a single shared set of \texttt{{Q.pfam+R6}} FreeRate parameters (yielding unconstrained $\ln L = -22,819.94$ versus $-22,815.88$ when FreeRate parameters are freely optimized on the unconstrained Tree 1 alone).\par}}
 \vspace{{3pt}}
 {{\scriptsize\setlength{{\tabcolsep}}{{2.8pt}}\renewcommand{{\arraystretch}}{{1.12}}
 \begin{{longtable}}{{@{{}}lrrrrrrrr@{{}}}}
@@ -796,7 +808,7 @@ In temperate \spname{{Streptococcus pneumoniae}} bacteriophage MM1 (GenBank \tex
 Across all 10 strictly low-GC ($\text{{GC3}} \le 0.38$) homology-verified Arch 1 FPCQ loci spanning bacteria and DPANN archaea (\texttt{{GCA\_017608045.1}}, \texttt{{GCA\_022072025.1}}, \texttt{{GCA\_005848555.1}}, \texttt{{GCA\_016699755.1}}, \texttt{{GCA\_900086705.1}}, \texttt{{GCA\_002355375.1}}, \texttt{{GCA\_033880585.1}}, \texttt{{GCA\_963663305.1}}, \texttt{{GCA\_016699515.1}}, \texttt{{GCA\_000620305.1}}), six positions within the L-S-D-I-L-E block and the lysine of KYFLS---positions $+89$, $+91$, $+92$, $+93$, $+94$, and $+100$ relative to Motif IV PCQ---show 100\% (10/10) Frame-0 third-base identity despite amino-acid turnover in Frame 0.
 
 \textbf{{3. Phylogenetic dataset composition and likelihood summary.}}
-Tree 1 (Frame-0 catalytic core, Motifs I--VIII; 185 trimmed MAFFT L-INS-i columns; IQ-TREE 2 \texttt{{Q.pfam+R6}}, $\ln L = -22,815.88$) comprises 97 unique taxa: 29 Arch 1 FPCQ, 17 Arch 1 TPCQ (including phage P1 \gene{{dmt}} \texttt{{AF234172}} without Swiss-Prot duplication and all four DNA-verified UniProt bacterial TPCQ entries in Table~S3b), 9 Arch 1 SPCQ/SPCT, 1 \spname{{Bacillota}} SPCQ split-TRD/IX/X taxon (\texttt{{GCA\_035934735.1}} / \texttt{{SplitTRD\_SPCQ\_Baci\_34735}}), 3 canonical Arch 2, 7 Arch 3, 28 +1-less bacterial/phage/archaeal controls, 1 archaeal control (\texttt{{M.MthTI}}), and 2 eukaryotic outgroups (human \texttt{{DNMT1}} \texttt{{P26358}} and \texttt{{TRDMT1}} \texttt{{O14717}}). The 96-taxon sensitivity tree excluding long-branch taxon \texttt{{A1\_SPCT\_Baci\_10645}} (bl = 3.46) converged at $\ln L = -22,351.72$ under \texttt{{Q.pfam+R6}}. Tree 2 (CSLSDILE/KYFLS domain; 77 trimmed columns; \texttt{{VT+G4}}, $\ln L = -7,228.84$) comprises 67 taxa sharing 66 identical taxa with Tree 1 plus the non-shared \spname{{Paenibacillus}} Arch 2 $\beta$ subunit \texttt{{A0A1I2CIH5}} (bl = 2.16).
+Tree 1 (Frame-0 catalytic core, Motifs I--VIII; 185 trimmed MAFFT L-INS-i columns; IQ-TREE 2 \texttt{{Q.pfam+R6}}, $\ln L = -22,815.88$) comprises 97 unique taxa: 29 Arch 1 FPCQ, 17 Arch 1 TPCQ (including phage P1 \gene{{dmt}} \texttt{{AF234172}} without Swiss-Prot duplication and all four DNA-verified UniProt bacterial TPCQ entries in Table~S3b), 9 Arch 1 SPCQ/SPCT, 1 \spname{{Bacillota}} SPCQ split-TRD/IX/X taxon (\texttt{{GCA\_035934735.1}} / \texttt{{SplitTRD\_SPCQ\_Baci\_34735}}), 3 canonical Arch 2, 7 Arch 3, 28 +1-less bacterial/phage/archaeal controls, 1 archaeal control (\texttt{{M.MthTI}}), and 2 eukaryotic outgroups (human \texttt{{DNMT1}} \texttt{{P26358}} and \texttt{{TRDMT1}} \texttt{{O14717}}). The 96-taxon sensitivity tree excluding long-branch taxon \texttt{{A1\_SPCT\_Baci\_10645}} (bl = 3.46) converged at $\ln L = -22,351.72$ under \texttt{{Q.pfam+R6}}. In the joint AU topology test (\texttt{{-z}}, Table~S4b), IQ-TREE 2 evaluates all five candidate topologies under a single shared set of \texttt{{Q.pfam+R6}} FreeRate parameters (yielding unconstrained $\ln L = -22,819.94$). Tree 2 (CSLSDILE/KYFLS domain; 77 trimmed columns; \texttt{{VT+G4}}, $\ln L = -7,228.84$) comprises 67 taxa sharing 66 identical taxa with Tree 1 plus the non-shared \spname{{Paenibacillus}} Arch 2 $\beta$ subunit \texttt{{A0A1I2CIH5}} (bl = 2.16).
 
 \textbf{{4. Rigid-core Kabsch superposition and homologous-register docking windows.}}
 All 3D comparisons against \textit{{cis}} \texttt{{AF-A0A6N9NLZ4-F1}} and M.HhaI--DNA--SAH (\texttt{{1MHT}}) superimposed Chain A via Kabsch SVD strictly over rigid Rossmann-core anchors: Motif IV $[-4..+1]$ (explicitly excluding the mobile base-flipping loop M4$[+2..+8]$, which shifts $\sim 27$\,\AA\ upon DNA binding), Motif VI $[-3..+6]$, Motif VIII $[-3..+8]$, Motif IX $[0..+9]$ where matching consensus, and Motif X $[-1..+6]$ (46 C$\alpha$ atoms; 1MHT-to-A0A6N9NLZ4 core RMSD = 0.84\,\AA). Unaligned \textit{{trans}}-versus-\textit{{cis}} COM distances and backbone docking RMSDs were computed in homologous register across both the $[-6..+7]$ [C/G]SLSDILE block anchored at \texttt{{G395}} and the KYFLS/KFYLS C-terminal block anchored at \texttt{{K409}} to accommodate the 5- versus 6-aa inter-motif linker.

@@ -200,7 +200,7 @@
         "id": "H1_arch3_basal",
         "label": "Arch 3 C-terminal fusions basal",
         "logl": -22873.1425,
-        "delta_logl": 53.205,
+        "delta_logl": 53.2054,
         "bp_rell": 0.0024,
         "p_kh": 0.0042,
         "p_sh": 0.0471,
@@ -212,7 +212,7 @@
         "id": "H2_arch2_basal",
         "label": "Arch 2 split-Motif-IX basal",
         "logl": -22861.0479,
-        "delta_logl": 41.111,
+        "delta_logl": 41.1108,
         "bp_rell": 0.0142,
         "p_kh": 0.0154,
         "p_sh": 0.142,
@@ -224,7 +224,7 @@
         "id": "H3_arch23_mono",
         "label": "Arch 2 + Arch 3 monophyletic",
         "logl": -22991.1281,
-        "delta_logl": 171.19,
+        "delta_logl": 171.191,
         "bp_rell": 0.0,
         "p_kh": 0.0,
         "p_sh": 0.0,
@@ -236,7 +236,7 @@
         "id": "H4_all_plus1_mono",
         "label": "All +1/CSLSDILE taxa monophyletic",
         "logl": -22891.2584,
-        "delta_logl": 71.321,
+        "delta_logl": 71.3213,
         "bp_rell": 0.0082,
         "p_kh": 0.0107,
         "p_sh": 0.0277,
@@ -244,7 +244,8 @@
         "p_au": 0.0132,
         "rejected": true
       }
-    ]
+    ],
+    "shared_freerate_note": "IQ-TREE 2 -z evaluates all candidate topologies jointly under a single shared set of Q.pfam+R6 FreeRate parameters (unconstrained lnL = -22,819.94 vs -22,815.88 when optimized on Tree 1 alone)."
   },
   "patristic_pairs": [
     {
