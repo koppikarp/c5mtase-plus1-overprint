@@ -543,7 +543,7 @@ def build_supplement_tex():
 
     derep = phage["dereplicated_prevalence"]
     derep_note = (
-        f"Motif IV denominator breakdown across all 230 INPHARED phage C5-MTases: "
+        f"Motif IV denominator breakdown across all 230 C5-MTases in the 5,063-genome INPHARED phage subset: "
         f"FPCQ 32/117 (27.4\\%), TPCQ 7/8 (87.5\\%), SPCQ 0/16, and 89 other Motif IV variants (0/89: 29 YPCQ, 15 IPCQ, 10 VPCS, 10 FPCT, 2 SPCT, and 23 minor variants). "
         f"Frame-0 Motif IX/X status: 35/39 sit inside continuous Motif-IX-intact Frame-0 ORFs, of which 34/35 also retain canonical Frame-0 Motif X "
         f"(including the three C5-MTase--Dam two-domain fusions AF234172, KU760857, and OK499971, carrying canonical \\texttt{{GNSMA}} Motif X at the C-terminus of their N-terminal C5-MTase domain), "
@@ -621,7 +621,7 @@ Repository and raw datasets: \url{{https://github.com/koppikarp/c5mtase-plus1-ov
 \begin{{itemize}}
   \item \textbf{{Supplementary Figure S1:}} Full uncollapsed IQ-TREE 2 maximum-likelihood phylogenies of Frame-0 C5-MTases (Tree 1, $n=97$ taxa, \texttt{{Q.pfam+R6}}) and the CSLSDILE/KYFLS domain (Tree 2, $n=67$ taxa, \texttt{{VT+G4}}).
   \item \textbf{{Supplementary Table S1:}} Complete census of all 45 verified GTDB R232 loci across 13 prokaryotic phyla.
-  \item \textbf{{Supplementary Table S2:}} Complete census of all 39 INPHARED bacteriophage C5-MTase +1 loci, Motif IV denominators, and dereplicated prevalence.
+  \item \textbf{{Supplementary Table S2:}} Complete census of all 39 C5-MTase +1 loci in the 5,063-genome INPHARED bacteriophage subset, Motif IV denominators, and dereplicated prevalence.
   \item \textbf{{Supplementary Table S3:}} UniRef100/UniProtKB database erasure audit ($n=33$; S3a) and DNA-level reading-frame audit of five UniProt TPCQ entries plus one Arch 2 $\beta$ reference ($n=6$; S3b).
   \item \textbf{{Supplementary Table S4:}} Complete summary of 4D conservation, IQ-TREE 2 clade support, AU topology tests (S4b), and five-frame stop-codon purging (S4c).
   \item \textbf{{Supplementary Table S5:}} Per-model AlphaFold 3 benchmark across all 30 diffusion models (S5a) and structural superposition / active-site / DNA proximity audit (S5b).
@@ -659,7 +659,7 @@ Repository and raw datasets: \url{{https://github.com/koppikarp/c5mtase-plus1-ov
 }}
 
 \newpage
-\section*{{Supplementary Table S2: Complete Census of All 39 INPHARED Bacteriophage +1 Loci}}
+\section*{{Supplementary Table S2: Complete Census of All 39 INPHARED Bacteriophage Subset +1 Loci}}
 \noindent{{\footnotesize {derep_note}\par}}
 \vspace{{4pt}}
 {{\scriptsize\setlength{{\tabcolsep}}{{4.2pt}}\renewcommand{{\arraystretch}}{{1.10}}

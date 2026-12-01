@@ -82,8 +82,8 @@ def draw_phages(fig):
     ax.set_xticklabels(cats, fontsize=5.4)
     ax.set_ylabel("+1 Arch 1 prevalence (%)", fontsize=6.4)
     ax.set_ylim(0, 106)
-    ax.set_title(f"INPHARED phages ({inph['n_phages']:,})", fontsize=6.7, fontweight="bold", pad=5)
+    ax.set_title(f"INPHARED subset ({inph['n_phages']:,})", fontsize=6.7, fontweight="bold", pad=5)
     n_ixx = sum(1 for r in inph["overprinted"] if r.get("refined_arch") == "Arch1_intact" and r.get("h0_X"))
-    ax.text(0.97, 0.90, f"{n_ixx}/{n_ov} intact IX–X\n(1 C-trunc.; {n_interr} split)", transform=ax.transAxes,
+    ax.text(0.97, 0.90, f"{n_ixx}/{n_ov} intact IX–X\n(1 C-trunc.; {n_interr} interr.)", transform=ax.transAxes,
             ha="right", va="top", fontsize=5.3, color=PAL["ink"],
             bbox=dict(boxstyle="round,pad=0.25", fc="white", ec=PAL["ink"], lw=0.6))
