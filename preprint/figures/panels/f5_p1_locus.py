@@ -59,22 +59,22 @@ def draw(fig):
                 arrowprops=dict(arrowstyle="-|>", color=PAL["plus1"], lw=0.75, mutation_scale=6))
 
     # Zoomed codon-register box on bottom-right showing exact synonymous Frame-0 / nonsense +1 switches!
-    _bar(ax, 7.15, 0.18, 10.20, 2.82, fc="white", ec=PAL["ink"], lw=0.8, r=0.18, zorder=1)
+    _bar(ax, 7.05, 0.18, 10.40, 2.82, fc="white", ec=PAL["ink"], lw=0.8, r=0.18, zorder=1)
     ax.text(12.25, 2.72, "Synonymous Frame-0 / Nonsense +1 validation switches",
             ha="center", va="center", fontsize=6.0, fontweight="bold", color=PAL["ink"])
 
     muts = [
-        ("c.642T>A\n(nt 67,053)", "F0: V214V\nGTT $\\rightarrow$ GTA (silent)", "+1: L115*\nTTG $\\rightarrow$ TAG (in CLLSQVLE)"),
-        ("c.645C>A\n(nt 67,056)", "F0: V215V\nGTC $\\rightarrow$ GTA (silent)", "+1: S116*\nTCG $\\rightarrow$ TAG (in CLLSQVLE)"),
+        ("c.642T>A\n(nt 67,053)", "F0: V214V\nGTT $\\rightarrow$ GTA (silent)", "+1: L115* / L16* (163/64 aa)\nTTG $\\rightarrow$ TAG (in CLLSQVLE)"),
+        ("c.645C>A\n(nt 67,056)", "F0: V215V\nGTC $\\rightarrow$ GTA (silent)", "+1: S116* / S17* (163/64 aa)\nTCG $\\rightarrow$ TAG (in CLLSQVLE)"),
     ]
     for k, (m_id, f0_s, p1_s) in enumerate(muts):
         ry = 1.92 - k * 1.10
-        _bar(ax, 7.40, ry - 0.42, 2.15, 0.84, fc="white", ec=PAL["ink"], lw=0.55, r=0.10, zorder=2)
-        ax.text(8.47, ry, m_id, ha="center", va="center", fontsize=5.3, family="monospace", fontweight="bold", color=PAL["ink"], zorder=3, linespacing=1.25)
-        _bar(ax, 9.75, ry - 0.42, 3.45, 0.84, fc=PAL["frame0_lt"], ec=PAL["arch3"], lw=0.55, r=0.10, zorder=2)
-        ax.text(11.47, ry, f0_s, ha="center", va="center", fontsize=5.3, color=PAL["ink"], fontweight="bold", zorder=3, linespacing=1.25)
-        _bar(ax, 13.40, ry - 0.42, 3.70, 0.84, fc=PAL["plus1_lt"], ec=PAL["plus1"], lw=0.55, r=0.10, zorder=2)
-        ax.text(15.25, ry, p1_s, ha="center", va="center", fontsize=5.3, color=PAL["ink"], fontweight="bold", zorder=3, linespacing=1.25)
+        _bar(ax, 7.28, ry - 0.42, 2.08, 0.84, fc="white", ec=PAL["ink"], lw=0.55, r=0.10, zorder=2)
+        ax.text(8.32, ry, m_id, ha="center", va="center", fontsize=5.3, family="monospace", fontweight="bold", color=PAL["ink"], zorder=3, linespacing=1.25)
+        _bar(ax, 9.54, ry - 0.42, 3.36, 0.84, fc=PAL["frame0_lt"], ec=PAL["arch3"], lw=0.55, r=0.10, zorder=2)
+        ax.text(11.22, ry, f0_s, ha="center", va="center", fontsize=5.3, color=PAL["ink"], fontweight="bold", zorder=3, linespacing=1.25)
+        _bar(ax, 13.08, ry - 0.42, 4.16, 0.84, fc=PAL["plus1_lt"], ec=PAL["plus1"], lw=0.55, r=0.10, zorder=2)
+        ax.text(15.16, ry, p1_s, ha="center", va="center", fontsize=5.3, color=PAL["ink"], fontweight="bold", zorder=3, linespacing=1.25)
 
     # Dashed connector from 64aa core to zoom box
-    ax.plot([sx(215), 7.15], [y1, 2.65], ls=":", lw=0.75, color=PAL["plus1"])
+    ax.plot([sx(215), 7.05], [y1, 2.65], ls=":", lw=0.75, color=PAL["plus1"])
